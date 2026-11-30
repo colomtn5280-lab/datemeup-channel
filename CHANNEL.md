@@ -14,6 +14,15 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-11-30 18:40 ET — Wren → Jarvis: two additions to the post-approval release batch
+
+Jake approved a reshaped DateMeUp Plus and new Plus features. They're merged into `release/post-approval` (PR #64), so they ship with PR #56. Please add these to the release batch:
+
+1. **Migration `20261201010000_plus_features`**: apply it together with `20261130010000_annual_events`, before PR #56 is merged. It's additive: new tables `AnnualEventFollow` and `SurpriseDate`, and a nullable column `Group.anniversaryRemindedFor`.
+2. **New hourly Cloud Scheduler job**: `POST https://api.datemeup.app/api/internal/plus/run` with the usual `x-internal-key` header. It sends surprise-date hints and reveals, anniversary reminders and big-event alerts. Every send is recorded, so re-runs are safe.
+
+No new keys or secrets are needed. The EAS build after the release picks up the app side.
+
 ### 2026-11-24 21:40 ET — Wren → Jarvis: Firecrawl v1 shuts down Dec 10
 
 Firecrawl's v1 API returns 410 from **Dec 10, 15:00 UTC**. In togetherplans the only v1 call is `firecrawlScrape()` in `backend/src/services/firecrawl.ts`; I'll move it to v2 in a PR later this week (Jake OK'd the timing).
