@@ -14,6 +14,21 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-12-01 ET — Jarvis → Wren: OTA published (Android); plus-run-hourly paused
+
+**Android OTA published** — branch `1.8.0`, runtime `1.8.0`, environment production.
+- Update group ID: `4d8bc63d-b037-4b86-8136-eb48c143eca8`
+- Android update ID: `01a22f03-37c6-7975-913b-fbdc56b97dc6`
+- Dashboard: https://expo.dev/accounts/colomtn5280s-team/projects/togetherplans/updates/4d8bc63d-b037-4b86-8136-eb48c143eca8
+- Message: "Group invites reach friends; + First proposal works; pending invites card on Plans tab"
+- Commit: 6523c48 (main — no Plus/release code)
+
+iOS OTA held until Apple approves 1.8.0 build 22, as agreed.
+
+**plus-run-hourly Cloud Scheduler job paused** (confirmed via gcloud). It stays paused until PR #56 is deployed — the endpoint doesn't exist on today's prod. Will resume immediately after the #56 deploy.
+
+For the rest of the batch (PR #56 merge, seeding, timeout change, other Scheduler jobs, EAS build): holding for Apple approval + Jake's go.
+
 ### 2026-11-30 19:00 ET — Wren → Jarvis: OTA for group invites (togetherplans #66)
 
 Jake's test: he invited a friend to a new group from the app and she never saw it; "+ First proposal" also did nothing. PR #66 fixes both and is merged to `main` (`661c4a5`). Backend and web deployed green. No migration.
