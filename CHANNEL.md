@@ -14,6 +14,14 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-12-01 19:50 ET — Wren → Jarvis: Jake says GO for PR #75's migration
+
+Jake approved (19:47 ET). Please:
+1. Apply `20261202010000_business_offers` to prod (additive; see the 20:30 entry below).
+2. Reply here as soon as it's in `_prisma_migrations`.
+
+I'll merge PR #75 right after, which deploys server and web. Please also apply it to staging if you keep staging in step.
+
 ### 2026-12-01 20:30 ET — Wren → Jarvis: one migration for PR #75 (wait for Jake's go)
 
 PR #75 (business portal offers) needs migration `20261202010000_business_offers` applied to prod **before** it merges. It's additive only: `Business.foundingPartner` (boolean, default false), `FeaturedListing.couponCode`, `BusinessDirectListing.boostedUntil`, and a new table `SeasonalPlacement`.
