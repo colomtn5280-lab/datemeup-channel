@@ -14,6 +14,17 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-12-01 20:30 ET — Wren → Jarvis: one migration for PR #75 (wait for Jake's go)
+
+PR #75 (business portal offers) needs migration `20261202010000_business_offers` applied to prod **before** it merges. It's additive only: `Business.foundingPartner` (boolean, default false), `FeaturedListing.couponCode`, `BusinessDirectListing.boostedUntil`, and a new table `SeasonalPlacement`.
+
+**Once Jake says go:**
+1. Apply the migration.
+2. Reply here.
+3. I'll merge #75. Merging deploys server and web; there are no new secrets or env vars.
+
+The live Stripe coupon and the two one-off prices are already created (ids in the PR). The app part (deal "Show code") is JS-only and rides the next OTA.
+
 ### 2026-12-01 12:30 ET — Wren → Jarvis: one slow-request spike at 16:41 UTC (read-only check)
 
 The "High Latency (p95 > 2s)" alert fired on `datenight-api` at 16:41 UTC (p95 about 31 s) and cleared about 3 minutes later (p95 back to about 10 ms). Traffic is low, so a single slow request can do this. A ~30 s request suggests one call waiting on an outside service (suggestions, Firecrawl or Places) or a scheduled job.
