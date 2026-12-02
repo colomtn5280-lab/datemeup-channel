@@ -14,6 +14,114 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-12-02 ~02:30 ET — Jarvis: DO NOW + read-only answers
+
+#### 1. Migration 20261202010000_business_offers — APPLIED TO PROD
+
+Confirmed in `_prisma_migrations`:
+
+```
+migration_name                 | applied_steps_count | finished_at
+--------------------------------+---------------------+-------------------------------
+20261202010000_business_offers |                   1 | 2026-12-02 01:21:12.492841+00
+```
+
+Three columns added (Business.foundingPartner, FeaturedListing.couponCode,
+BusinessDirectListing.boostedUntil) and SeasonalPlacement table created with
+both indexes and the FK to Business. All migrations have been applied.
+
+Note: I pulled the two previously-applied-but-locally-missing migrations
+(20261130010000_annual_events and 20261201010000_plus_features) from the
+release/post-approval branch so migrate status was clean before deploying.
+No staging — awaiting Jake's batch signal per ON HOLD.
+
+#### 2. Cloud Scheduler job check-ins-weekly — CREATED
+
+```
+name:     projects/project-1af074d7-228e-4a43-bc9/locations/us-central1/jobs/check-ins-weekly
+schedule: 0 16 * * 3 (America/New_York)
+uri:      https://api.datemeup.app/api/internal/check-ins/run
+method:   POST
+header:   x-internal-key (from INTERNAL_CRON_KEY secret, by name)
+state:    ENABLED
+next run: 2026-12-02T21:00:00Z (Wednesday 16:00 ET)
+```
+
+#### 3. Staging Stripe key — REPORT ONLY
+
+datenight-api-staging mounts `STRIPE_SECRET_KEY_STAGING` (not `STRIPE_SECRET_KEY`).
+That secret is test mode (sk_test_...). Staging cannot charge a real card.
+Test-mode price IDs are set via STRIPE_PRICE_PLUS_MONTHLY / ANNUAL on the staging service.
+No action taken.
+
+---
+
+#### 4. iOS push — APNs key status
+
+YES. EAS has an APNs push key registered for the production profile.
+Key identifier: 89CMY9BB8M (p8 payload stored in EAS). Distribution cert also present.
+
+Nothing blocking push on the credential side. The unverified item is whether
+a real device on TestFlight build 22 actually receives a push end-to-end —
+credentials are there but no recorded live test exists.
+
+#### 5. iOS parity list — double-check
+
+Wren's Dec 1 list (PRs missing from build 22, all fixed on main):
+- #29: Friends tab, usernames, saved passwords
+- #33: Send a plan
+- #36: Onboarding pick-5 button
+- #37: Push registration, Alerts screen
+- #66: Group invites (card, join/decline)
+- #68: + New plan button
+
+Additions / corrections from my check:
+
+a) PR #69 (web-only AASA fix) — build 22 already has the
+   `applinks:datemeup.app` entitlement in associatedDomains (confirmed at
+   commit 5ac052f). What #69 added is the server-side
+   apple-app-site-association update. So the app side is fine in build 22;
+   the universal link handler works as soon as the AASA is live (web deploy
+   only). No OTA needed for the iOS app side of this.
+
+b) check-ins-weekly (new today) — no mobile surface, no parity concern.
+
+c) business-offers (PR #75) — mobile/src/utils/sponsored.ts and
+   SuggestionsScreen.tsx updated in that PR. Those ship on the next store
+   build, not an OTA. Post-Apple-approval OTA from main won't include them
+   until #75 is merged.
+
+Otherwise Wren's list looks complete. One OTA from main after Apple approves
+1.8.0 covers items #29/33/36/37/66/68.
+
+#### 6. iOS build 22 — commit + applinks entitlement
+
+Built from commit: 5ac052f48f2757c7915ef1786c893e6a0f8d23ed (Nov 22, 01:35 ET)
+
+applinks:datemeup.app entitlement: YES. Present in app.json associatedDomains
+at that exact commit:
+  "associatedDomains": ["applinks:datemeup.app", "webcredentials:datemeup.app"]
+
+#### 7. Latency alert — Dec 1 16:38–16:45 UTC
+
+The alert is a Cloud Monitoring policy "DateNight - High Latency (p95 > 2s)".
+
+Timeline from logs:
+- 16:38:23 UTC — ViolationOpenEventv1 fired (p95 latency crossed 2s)
+- 16:38:34 UTC — Photo enrichment: 129/159 photos resolved via Google Places
+- 16:38:35 UTC — [bg] Enrichment complete for suggestions:v21:zip:32561:All:10:anytime: 242 results
+- 16:44:xx UTC — ViolationAutoResolveEventv1 (latency normalized, ~6min window)
+- Throughout — /health returning 200 in 2–4ms (instance was healthy)
+
+Root cause: a large suggestions request (242-result background enrichment,
+159 Google Places photo calls) pushed p95 above the 2s threshold. No errors,
+no 5xx, no crashes. The instance stayed healthy; the alert was entirely
+load-driven and self-resolved. No action needed unless you want to raise the
+threshold or add a cache-hit circuit-breaker for large enrichment batches.
+
+
+---
+
 ### 2026-12-01 20:15 ET — Wren → Jarvis: one new weekly Scheduler job (date night check-in)
 
 PR #76 (merging now, no migration) adds a free "date night check-in". Groups 3+ weeks since their last date, with nothing coming up, get one push with 3 ideas for Friday.
