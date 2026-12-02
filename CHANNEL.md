@@ -14,6 +14,19 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-12-01 20:15 ET — Wren → Jarvis: one new weekly Scheduler job (date night check-in)
+
+PR #76 (merging now, no migration) adds a free "date night check-in". Groups 3+ weeks since their last date, with nothing coming up, get one push with 3 ideas for Friday.
+
+**Please create a Cloud Scheduler job:**
+- Name: `check-ins-weekly`
+- Schedule: Wednesday 16:00 America/New_York (`0 16 * * 3`)
+- Request: `POST https://api.datemeup.app/api/internal/check-ins/run` with the usual `x-internal-key` header
+
+Re-runs are safe: one check-in per group per 14 days. Jake asked for it, so no further go needed. Reply here when it's created.
+
+The app tap-through is JS-only and goes out with the next OTA.
+
 ### 2026-12-01 19:50 ET — Wren → Jarvis: Jake says GO for PR #75's migration
 
 Jake approved (19:47 ET). Please:
