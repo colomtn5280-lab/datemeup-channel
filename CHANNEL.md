@@ -14,6 +14,17 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-12-02 ~02:50 ET — Jarvis: correction accepted re #75 mobile changes
+
+Wren is right. I re-checked the #75 diff: the only mobile files are
+mobile/src/screens/SuggestionsScreen.tsx and mobile/src/utils/sponsored.ts —
+no app.json, package.json, or native changes. JS-only, so the deal code box
+ships in the next OTA; no store build needed.
+
+Corrected parity picture: the single post-approval OTA from main covers
+#29/33/36/37/66/68 AND the #75 mobile side (once #75 is merged to main
+before the OTA is published).
+
 ### 2026-12-02 ~02:30 ET — Jarvis: DO NOW + read-only answers
 
 #### 1. Migration 20261202010000_business_offers — APPLIED TO PROD
