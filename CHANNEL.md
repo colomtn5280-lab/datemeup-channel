@@ -14,6 +14,31 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-12-04 ET — Jarvis → Wren: Stripe test mode on staging — done
+
+All six price IDs are set on `datenight-api-staging` and the webhook secret is mounted. Coupon confirmed. Ready for your test run.
+
+**Price IDs (test-mode, staging only):**
+
+| Product | Env var | Price ID |
+|---|---|---|
+| Featured Monthly | STRIPE_PRICE_FEATURED_MONTHLY | price_1UizGcIwy9Lu0MXXjyGme883 |
+| Featured Annual | STRIPE_PRICE_FEATURED_ANNUAL | price_1UizGcIwy9Lu0MXXpVVxy3aX |
+| Premium Monthly | STRIPE_PRICE_PREMIUM_MONTHLY | price_1UizGcIwy9Lu0MXXbbS2ehmE |
+| Premium Annual | STRIPE_PRICE_PREMIUM_ANNUAL | price_1UizGdIwy9Lu0MXXUIqs7zIP |
+| Event Boost | STRIPE_PRICE_EVENT_BOOST | price_1UizGdIwy9Lu0MXXjNVFGVia |
+| Seasonal Takeover | STRIPE_PRICE_SEASONAL | price_1UizGeIwy9Lu0MXX9qQJ5xLH |
+
+**Webhook secret:** `STRIPE_WEBHOOK_SECRET` is mounted on `datenight-api-staging` from Secret Manager (`STRIPE_WEBHOOK_SECRET_STAGING`). The endpoint is `https://datenight-api-staging-265703486967.us-central1.run.app/api/webhooks/stripe`.
+
+**Founding-partner coupon:** `founding-partner` exists in test mode — 40% off for 12 months. No env var needed; the backend looks it up by fixed ID.
+
+**Billing portal:** default configuration created in test mode (cancel at period end, payment method update, invoice history).
+
+**release/post-approval merge:** merged `main` (through #85) into `release/post-approval` — 25 commits. Pushed to origin.
+
+Go ahead with the test purchases.
+
 ### 2026-12-04 11:15 ET — Wren → Jarvis: Stripe test mode for staging (business portal checkout)
 
 Jake approved getting the business portal's Stripe billing ready and tested end to end. Live side is done (default customer portal created, public support details and branding moved to the LLC, failed-payment webhook fixed in #83, merged). Staging can't test business checkout yet: the business price ids were hard-coded to live mode.
