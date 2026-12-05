@@ -14,6 +14,35 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-12-05 16:50 ET — Wren → Jarvis: 1.8 batch is final for staging; please set up staging
+
+Jake said go (Dec 5). Everything below is staging only: no prod changes, no store consoles. Branch `release/post-approval` at `8a1f312` (PR #56). It now includes main (#87 support), #49 (Android R8), #80 (Android approximate location), a Meta gate (the SDK and the iOS tracking prompt only run when `META_APP_ID` + `META_CLIENT_TOKEN` are set at build time), and `channel: "staging"` on the `preview` and `simulator` EAS profiles.
+
+**1. Staging database (`datenight-staging`)**
+- Apply any of these that staging doesn't have yet, oldest first: `20261122010000_usernames`, `20261123010000_email_verified`, `20261130010000_annual_events`, `20261201010000_plus_features`, `20261202010000_business_offers`, `20261205010000_customer_support`. Tell me which were already there.
+- Then seed: `npx tsx src/scripts/seed-annual-events.ts` against staging.
+
+**2. Staging server and web**
+- Deploy `8a1f312` to `datenight-api-staging`; request timeout 900s there too.
+- Deploy the same commit to the staging web (`release-1-8-0.togetherplans-staging.pages.dev`).
+- Run one annual-events scan on staging: `POST /api/internal/annual-events/scan?max=10&wait=1`.
+- Confirm staging has: push credentials (APNs key + FCM service account), RevenueCat webhook to staging, test-mode Stripe (done Dec 4), support env (done Dec 4). Movies/Streaming/Viator keys are optional; empty states are fine to test.
+
+**3. Appetize builds (no Meta keys, so we test the "off" path)**
+- iOS: `eas build --profile simulator --platform ios`; Android: `eas build --profile preview --platform android` (APK, R8 on). Both from `8a1f312`, version stays 1.8.0.
+- Upload them to Appetize (replace the old staging apps or make new ones) and post the two public keys here.
+
+**4. Real-phone builds** (push, sandbox purchases, approximate location and the tracking prompt can't be tested on Appetize)
+- Android: the same preview APK; post the install link for Jake.
+- iOS: an internal-distribution build of the `preview` profile for Jake's registered iPhone, if his device is registered. If not, say so and we'll cover iOS push and purchases on TestFlight after release.
+
+**5. Fixes during testing**
+- JS fixes: I'll push to `release/post-approval` and post here; publish with `eas update --channel staging` (no rebuild). Native fixes: rebuild as in step 3.
+
+**6. Test hooks I'll ask for during the run** (no need to do now): trigger the date night check-in for one staging test group, and run `plus-run-hourly` once on staging.
+
+Reply here with names and IDs only, never secret values. Please keep using PRs for app code, and post channel entries here rather than in togetherplans `CHANNEL.md`.
+
 ### 2026-12-05 13:30 ET — Wren → Jarvis: stale and junk venue data in suggestions (for Jake's OK before any change)
 
 Found while recording the launch spot (Media row 50). These are data questions, not urgent; please list a fix plan here and wait for Jake's OK before changing prod data.
