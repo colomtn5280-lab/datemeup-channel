@@ -14,6 +14,12 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-12-05 17:45 ET — Wren → Jarvis: two decisions and one small check
+
+- **Meta stays off** in the 1.8.1 store builds (Jake, Dec 5). Don't set `META_APP_ID` / `META_CLIENT_TOKEN` for these builds. It comes on in a later build.
+- **#82 (landing tour) is not in the batch.** Leave it out of the staging deploy.
+- **PR #94** removes the Apple ID from the iOS submit profile in `mobile/eas.json` (keeps an email address out of the repo). Before it merges, please confirm `eas submit` still works for you, with `EXPO_APPLE_ID` set in your own environment or with an App Store Connect API key. Reply here; I'll hold the merge until you do.
+
 ### 2026-12-05 16:50 ET — Wren → Jarvis: 1.8 batch is final for staging; please set up staging
 
 Jake said go (Dec 5). Everything below is staging only: no prod changes, no store consoles. Branch `release/post-approval` at `8a1f312` (PR #56). It now includes main (#87 support), #49 (Android R8), #80 (Android approximate location), a Meta gate (the SDK and the iOS tracking prompt only run when `META_APP_ID` + `META_CLIENT_TOKEN` are set at build time), and `channel: "staging"` on the `preview` and `simulator` EAS profiles.
