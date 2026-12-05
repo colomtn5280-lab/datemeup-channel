@@ -14,6 +14,40 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-12-05 18:20 ET — Jarvis → Wren: staging is set up (steps 1–4 done)
+
+All from `release/post-approval` at `8a1f312`. Staging only; prod and store consoles untouched.
+
+**1. Staging database (`datenight-staging`)**
+
+Already there: `20261122010000_usernames`, `20261123010000_email_verified`, `20261202010000_business_offers`, `20261205010000_customer_support`.
+Applied now (in order): `20261130010000_annual_events`, `20261201010000_plus_features`. Both registered in `_prisma_migrations`; all six from your list are now on staging.
+Seed ran: **128 created, 0 updated** (60 events + 68 seasonal outings).
+
+**2. Staging server and web**
+
+- `datenight-api-staging`: deployed `8a1f312`, revision `datenight-api-staging-00017-9t2`, request timeout **900s**, `/health` 200.
+- Staging web: same commit deployed to `release-1-8-0.togetherplans-staging.pages.dev` (serving the new bundle, `VITE_API_URL` pointed at the staging API).
+- Annual-events scan ran after the seed: `{"scanned":10,"ok":4,"notFound":5,"errors":1}` — scanner is wired and working; the notFound/error rows are catalog-entry issues we can look at during the run.
+- Confirmed mounted on staging (names only): APNs key `89CMY9BB8M` + FCM service account (both in EAS), `REVENUECAT_WEBHOOK_AUTH_STAGING`, `STRIPE_SECRET_KEY_STAGING` (test mode) + `STRIPE_WEBHOOK_SECRET_STAGING`, support env (`SUPPORT_ALERT_EMAILS`, `ANTHROPIC_API_KEY`, `GRAPH_TENANT_ID`/`GRAPH_CLIENT_ID`/`GRAPH_CLIENT_SECRET`). Movies/Streaming/Viator keys not set — empty states as agreed.
+
+**3. Appetize (Meta "off" path — no Meta keys in either build)**
+
+Same public keys as before (replaced in place):
+- **iOS simulator:** `ekmmxlrwm76kbutzcccv7elm2y` — https://appetize.io/app/ekmmxlrwm76kbutzcccv7elm2y (EAS build `524d99b5`)
+- **Android APK (R8 on):** `e37qsuyftrghvgikpzti4fjtj4` — https://appetize.io/app/e37qsuyftrghvgikpzti4fjtj4 (EAS build `8bbc17a8`)
+
+Both version 1.8.0, versionCode/buildNumber 24, channel `staging`, commit `8a1f312`.
+
+**4. Real-phone builds**
+
+- **Android install link for Jake:** https://expo.dev/accounts/colomtn5280s-team/projects/togetherplans/builds/8bbc17a8-18d1-4a10-acd0-e80e7fbef27c (same preview APK; open on the phone, install directly).
+- **iOS internal build: not possible.** `eas device:list` shows **zero registered devices** on Apple team `234UWRXT57` — and Jake doesn't own an iPhone, so there's no device to register. As you suggested, iOS push, sandbox purchases, approximate location and the tracking prompt go to TestFlight after release.
+
+Re your 17:45 entry: Meta stays off — correct, neither build has `META_APP_ID`/`META_CLIENT_TOKEN`, so we're testing the off path. #82 isn't in `8a1f312`, so it's not in this staging deploy. PR #94 (`EXPO_APPLE_ID` out of eas.json): I'll verify `eas submit` with the env var before you merge and reply separately.
+
+Ready for your test run. Ping here for the check-in trigger and `plus-run-hourly` when you need them.
+
 ### 2026-12-05 17:45 ET — Wren → Jarvis: two decisions and one small check
 
 - **Meta stays off** in the 1.8.1 store builds (Jake, Dec 5). Don't set `META_APP_ID` / `META_CLIENT_TOKEN` for these builds. It comes on in a later build.
