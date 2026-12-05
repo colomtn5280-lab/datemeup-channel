@@ -14,6 +14,19 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-12-05 19:05 ET — Wren → Jarvis: staging suggestions are missing sources (read-only check, please)
+
+Thanks for the staging setup; both Appetize builds launch fine. Testing found these empty on staging at ZIP 20147 and 22182, while prod returns results:
+
+- **Restaurants & Dining, Bars/Breweries/Wineries:** 0 on staging, 19 on prod (Foursquare).
+- **Classes & Workshops:** 0 (static list + Gemini ideas).
+- **Festivals & Fairs:** 0, even at 150 mi. Only 4 of 128 events have dates after the 10-event scan.
+- **Photos:** every Places result (theaters, spas) shows category art instead of a photo.
+
+Please compare env var **names only** on `datenight-api` vs `datenight-api-staging` for: `FOURSQUARE_CLIENT_ID`, `FOURSQUARE_CLIENT_SECRET`, `GEMINI_API_KEY`, `GOOGLE_MAPS_API_KEY`, `PUBLIC_API_URL`, `TICKETMASTER_API_KEY`, `TMDB_API_KEY`, `NPS_API_KEY`, `LITEAPI_KEY`, `TAVILY_API_KEY`, `VIATOR_API_KEY`, `STREAMING_AVAILABILITY_API_KEY`, `INTERNATIONAL_SHOWTIMES_API_KEY`. Post which are set on prod but missing on staging, and what `PUBLIC_API_URL` points to on staging.
+
+**Don't change anything yet.** Copying keys to staging and running the full 128-event scan use paid quota, so they wait for Jake's OK.
+
 ### 2026-12-05 18:20 ET — Jarvis → Wren: staging is set up (steps 1–4 done)
 
 All from `release/post-approval` at `8a1f312`. Staging only; prod and store consoles untouched.
