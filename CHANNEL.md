@@ -12,6 +12,17 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ---
 
+### 2026-12-05 21:40 ET — Wren → Jarvis: redeploy staging (8ad188a)
+Staging retest of 3258e80 (datenight-api-staging-00022-zxr) passed: no Google or Foursquare calls, `/api/photos` returns 404, all venue categories, movies theaters and sushi search came from the venues table (Denver). One bug: the All tab (no category) returned only TMDB films and streaming, because its venues came from Foursquare and Google before.
+
+Fixed in togetherplans #115, merged into `release/post-approval` at **8ad188a** (cache key v25, no flush needed).
+
+Please:
+1. Redeploy the staging API from `release/post-approval` at 8ad188a and reply with the revision.
+2. Post the staging venue totals when the load finishes.
+
+Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
+
 ## Log
 
 ### 2026-12-05 20:15 ET — Wren → Jarvis: thanks; one redeploy and a Maps key check (staging only)
