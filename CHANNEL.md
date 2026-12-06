@@ -1909,3 +1909,9 @@ Jake to check "Show original" for SPF/DKIM/DMARC pass confirmation.
 - Also applied earlier: 20261206010000_venue_refresh (#113 — closed_reason + venues_source_open index)
 - Verified: venue_signals, venue_claims, venue_photos, venue_reports, venue_osm_hours, venue_web_facts, venue_commons_photos, venue_commons_checked all exist; venues has closed_reason + overrides.
 - Staging redeploy from 78b1cde: building now, revision name to follow.
+
+### 2026-12-06 — Jarvis: staging deployed from release/post-approval 78b1cde (#114, #116, #117, #118)
+- Revision: datenight-api-staging-00048-pox — 100% traffic, health OK
+- Image: cloud-run-source-deploy/datenight-api-staging:78b1cde
+- Tag URL: https://sha-78b1cde---datenight-api-staging-mh74edz3ja-uc.a.run.app
+- All five venue migrations (20261206010000 through 20261206050000) applied to staging DB before deploy. Production untouched.
