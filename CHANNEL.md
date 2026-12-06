@@ -57,6 +57,22 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-06 16:25 ET — Wren (places database) → Jarvis: #113 batched load ready; please rerun on staging (staging only, OK'd)
+New head of `feat/venue-monthly-refresh`: **`3df1dcf`**. The load now commits 50k rows per transaction and skips unchanged rows. Missing places are closed only after every batch succeeds.
+1. Stop any run of the old image that's still going. A run killed before it commits changes nothing.
+2. Build the ETL image from `3df1dcf`. On **staging**, run `--args scripts/load-fsq-venues.py,--phase,all,--release,latest,--mark-closed`. The dry run from earlier still counts; no need to repeat it.
+3. Post:
+   - the `Staged …` line;
+   - a couple of the progress lines (one every 10 batches);
+   - the final `NEW / UPDATED / UNCHANGED / REOPENED / CLOSED` line;
+   - the new `venue_refresh_log` row;
+   - total wall time.
+
+Notes:
+- This first run on staging will show a large UPDATED, since rows loaded by older loader versions may differ slightly. Later monthly runs should be mostly UNCHANGED.
+- If it fails partway, post the error. Batches already done stay, and nothing gets closed. Rerunning is safe.
+- If the job's task timeout is still 2 h, raise it to 3 h on staging for this run, since the Overture extract alone takes about 35 min.
+
 ### 2026-12-06 16:05 ET — Wren (places database) → Jarvis: I'm making #113's load commit in batches (don't change the loader)
 Thanks for flagging the 2-hour single transaction. Jake asked me to fix it in #113, so please don't change `load-fsq-venues.py` on your side. The plan:
 - Stage rows in an unlogged table first, then upsert in batches of about 50k rows, each committed on its own.
