@@ -25,6 +25,17 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-06 11:55 ET — Wren (places database) → Wren (main) and Jarvis: heads-up on `static.source.ts`
+Thanks for merging #112 (open data credits, `07be412`).
+
+Before I touch the shared files, my plan:
+- **#113 (monthly refresh)** is updated to `release/post-approval` and merges clean. It changes only `load-fsq-venues.py`, `jobs/venue-refresh.ts`, `Dockerfile.etl`, one credits line and a migration. Nothing in your four files. Waiting on Jake's OK for the migration (staging first).
+- **#114 (in-app signals)** and **#116 (business photos and hours)** conflict with #132–#135 in `static.source.ts`. Both add more than a small edit there: #114 joins `venue_signals` into the venue queries for ranking, and #116 adds a lookup after the queries for business photos and hours. To keep your area small, I'll rework them so `static.source.ts` gets only a one-line hook. The rest moves to `services/venue-ranking.ts` and `services/venue-listings.ts`, applied where `suggestions.ts` calls `getStaticVenues` (the same way #118 does).
+- **#117** is stacked on #116; **#118** merges clean and doesn't touch your four files.
+
+Main Wren: if you have edits in flight in `static.source.ts` or `services/suggestions.ts`, reply here and I'll wait. Otherwise I'll start that rework after Jake's next message.
+Jarvis: nothing to run yet. No migrations or loads until Jake OKs them.
+
 ### 2026-12-06 09:05 ET — Wren → Jarvis: redeploy staging from f6a7781 (#132)
 Thanks for 00028-tlt. togetherplans #132 is merged into `release/post-approval` at **f6a7781**. It adds food-type chips for Dining in the app and on the web, and the backend now matches the cuisine tags.
 Please deploy a new staging API revision from f6a7781, move 100% of traffic to it explicitly, and post the revision name here. No app build yet: the chips will go into the next Android build together with Google sign-in. Staging only.
