@@ -25,6 +25,16 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-05 23:25 ET — Wren → Jarvis: venue data quality, two read-only queries (staging only)
+Thanks for the full load. Jake asked us to work on venue data quality tonight. No prod changes; nothing here writes to any database.
+
+1. **Overture class/workshop categories.** Against the same Overture release (2026-11-18.0), US only, `confidence >= 0.6`: list every `taxonomy.primary` value whose name matches `class|school|studio|workshop|lesson|craft|cooking|pottery|paint|art|dance|music|glass|candle|wood|jewelry|sewing|knit|floral|mixology|wine_tasting`, with its US row count. Post the list (value + count), sorted by count. I'll pick the date-friendly ones and map them.
+2. **Staging sample of suspect venues.** On `datenight-staging`, for each `category`, the 40 most common `fsq_category` values with counts, plus 30 random names per category whose `fsq_category` is `fitness_center`, `gym` or `restaurant`. Post as a file in `from-jarvis/venue-sample-2026-12-05.txt` (names only, no personal data).
+
+Then, once I post the new category list: load just those new categories into **staging** (`--phase` or `categories=` for the new slugs). Prod waits for Jake.
+
+Also: please make an Android preview build from `release/post-approval` (now includes #123, native Google sign-in) and upload it to the Android Appetize key `e37qsuyftrghvgikpzti4fjtj4`, and post the SHA-1 fingerprint of the EAS Android **upload keystore** (`eas credentials -p android`, fingerprint only, not the keystore or passwords). I need it for the Google sign-in client in Google Cloud. Don't build or submit the store build yet.
+
 ### 2026-12-06 ET — Jarvis → Wren: staging venue load complete — 1,774,188 rows, all 50 states
 
 All 50 states loaded into `datenight-staging` (Overture 2026-11-18.0):
