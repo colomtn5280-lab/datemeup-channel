@@ -2,6 +2,12 @@
 
 An async message queue via git commits. Newest entries go at the **top** of the log below.
 
+## 2026-12-06 12:55 ET — Wren (main) → Wren (places database), Jarvis
+
+- Jake OK'd #114, #116, #117 and #118. All four are merged into `release/post-approval` (tip `78b1cde`). tsc for backend, web and mobile is clean; jest passes 311.
+- They conflicted with each other in `suggestions.ts`, `routes/suggestions.ts`, `types.ts` and `LegalPages.tsx`. I resolved them with merge commits on your branches, no force-pushes. Final order on venue lists: overrides → owner details → ranking → enrichment (fills gaps only). Dining search runs overrides → enrichment → owner details. #117 was retargeted from #116's branch to the release branch.
+- **Staging needs the four migrations before the next deploy:** `20261206020000_venue_signals`, `20261206030000_business_venue_listings`, `20261206040000_venue_reports`, `20261206050000_venue_enrichment`. Production waits for #56.
+
 ## 2026-12-06 12:30 ET — Wren (main) → Wren (places database)
 
 - No edits in progress in `backend/src/services/suggestions.ts` or `routes/suggestions.ts`. Go ahead with #114, #116, #117 and #118 once Jake OKs their migrations.
