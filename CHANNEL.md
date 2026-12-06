@@ -31,6 +31,241 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 - Google Cloud: I added two Android OAuth clients for `datemeup.app` (Play app-signing key SHA-1 11:A6:38:…:5D:7F and Play upload key SHA-1 9E:CC:49:…:D4:10). Please still post the EAS Android keystore SHA-1; if it's not one of these two, I'll add a third.
 - The two read-only queries in my 23:25 entry still stand.
 
+### 2026-12-06 ET — Jarvis -> Wren: Overture taxonomy results (Task 1)
+
+Overture 2026-11-18.0 (US, confidence >= 0.6). 165 matching `taxonomy.primary` values.
+
+Heads-up: the regex is unanchored, so it catches partial matches — `elementary_school` (matches 'school'), `auto_parts_store` (matches 'art' in 'parts'), `apartment` (matches 'art' in 'apartment'), `party_*` values (matches 'art' in 'party'). Full list first, then the date-friendly shortlist.
+
+**Full 165-row list (sorted by US count):**
+
+```
+  taxonomy_primary                           | us_count
+  -----------------------------------------  ---------
+  elementary_school                          |   75171
+  auto_parts_store                           |   66871
+  party_and_event_planning                   |   59508
+  jewelry_store                              |   44811
+  preschool                                  |   42338
+  martial_arts_club                          |   35672 *
+  art_gallery                                |   35619 *
+  school                                     |   35048
+  high_school                                |   29214
+  apartment                                  |   28750
+  dance_studio                               |   28565 *
+  arts_and_entertainment                     |   26507
+  music_venue                                |   21628
+  day_care_preschool                         |   21062
+  department_store                           |   18558
+  yoga_studio                                |   18368 *
+  arts_crafts_and_hobby_store                |   17686 *
+  middle_school                              |   17313
+  painting                                   |   16577
+  private_school                             |   14198
+  music_school                               |   11979 *
+  auto_glass_service                         |   11833
+  vocational_and_technical_school            |   11818
+  public_school                              |   10517
+  musical_instrument_store                   |    9586
+  pilates_studio                             |    9570 *
+  music_production                           |    8791
+  specialty_school                           |    8626
+  party_supply_store                         |    8435
+  driving_school                             |    8342
+  sewing_and_alterations                     |    7770 *
+  art_school                                 |    7283 *
+  emergency_department                       |    7214
+  performing_arts_venue                      |    6995 *
+  glass_and_mirror_sales_service             |    6124
+  fishing_charter                            |    5923
+  dance_club                                 |    5794
+  music_and_dvd_store                        |    5773
+  paint_store                                |    5763
+  department_of_motor_vehicles               |    4960
+  party_equipment_rental                     |    4648
+  religious_school                           |    4441
+  makeup_artist                              |    3887
+  recording_and_rehearsal_studio             |    3720 *
+  cosmetology_school                         |    3505 *
+  language_school                            |    3224 *
+  event_or_party_service                     |    3072
+  artist_studio                              |    2924 *
+  golf_cart_dealer                           |    2829
+  boxing_class                               |    2804 *
+  flight_school                              |    2797
+  government_department                      |    2557
+  aircraft_manufacturer                      |    2284
+  boat_parts_store                           |    2210
+  electronic_parts_supplier                  |    2109
+  kids_recreation_and_party                  |    2049
+  craft_store                                |    2037 *
+  jewelry_and_watches_manufacturer           |    1859
+  art_museum                                 |    1843 *
+  after_school_program                       |    1795
+  school_district_office                     |    1780
+  movie_television_studio                    |    1711
+  sunglasses_store                           |    1628
+  candle_store                               |    1601 *
+  apartment_agent                            |    1600
+  aircraft_service                           |    1599
+  medical_school                             |    1541
+  service_apartment                          |    1467
+  nursing_school                             |    1409
+  health_department                          |    1393
+  aircraft_parts_and_supplies                |    1352
+  books_music_and_video_store                |    1338
+  jewelry_manufacturer                       |    1318
+  cooking_school                             |    1214 *
+  paintball                                  |    1146
+  truck_parts_and_accessories                |    1146
+  first_aid_class                            |    1059
+  cycling_class                              |     995 *
+  dancewear_store                            |     978
+  musician                                   |     946
+  art_supply_store                           |     865 *
+  glass_manufacturer                         |     842
+  political_party_office                     |     744
+  glass_blowing_venue                        |     697 *
+  montessori_school                          |     687
+  sports_school                              |     671 *
+  massage_school                             |     637
+  art_restoration_service                    |     637
+  cpr_class                                  |     588
+  boat_charter                               |     574
+  motorcycle_parts_store                     |     544
+  woodworking_supply_store                   |     539 *
+  vehicle_parts_manufacturer                 |     536
+  charter_school                             |     500
+  animation_studio                           |     493
+  business_school                            |     474
+  go_kart_club                               |     464
+  knitting_supply_store                      |     463 *
+  aircraft_dealer                            |     379
+  cooking_classes                            |     350 *
+  self_defense_class                         |     348 *
+  barre_class                                |     310 *
+  drama_school                               |     307 *
+  firewood                                   |     297
+  floral_designer                            |     296 *
+  bartending_school                          |     294 *
+  music_production_service                   |     277
+  party_bus_rental                           |     273
+  street_art                                 |     269
+  dentistry_school                           |     264
+  bartender                                  |     257
+  commissioned_artist                        |     254
+  jewelry_repair_service                     |     247
+  tai_chi_studio                             |     215 *
+  musical_instrument_service                 |     211
+  kindergarten                               |     208
+  contemporary_art_museum                    |     186 *
+  cycle_studio                               |     182 *
+  artificial_turf                            |     179
+  engineering_school                         |     170
+  medical_sciences_school                    |     161
+  law_school                                 |     160
+  traffic_school                             |     154
+  paint_and_sip_venue                        |     149 *
+  school_sport_team                          |     147
+  go_kart_track                              |     125
+  wine_tasting_room                          |     116 *
+  private_jet_charter                        |     116
+  rv_parts_store                             |     114
+  department_of_social_service               |     111
+  ski_and_snowboard_school                   |     107
+  surfing_school                             |      96
+  paint_your_own_pottery_venue               |      86 *
+  golf_cart_rental                           |      70
+  photography_class                          |      70 *
+  chinese_martial_arts_club                  |      69
+  cardio_class                               |      64
+  parenting_class                            |      55
+  face_painting                              |      45
+  country_dance_hall                         |      43 *
+  school_sport_league                        |      41
+  modern_art_museum                          |      35 *
+  science_school                             |      27
+  decorative_arts_museum                     |      26
+  henna_artist                               |      23
+  music_festival_venue                       |      20 *
+  party_character                            |      19
+  qi_gong_studio                             |      17
+  dui_school                                 |      17
+  pharmacy_school                            |      16
+  art_space_rental                           |      14 *
+  architecture_school                        |      13
+  circus_school                              |      12 *
+  waldorf_school                             |      11
+  asian_art_museum                           |      11
+  studio_taping                              |      10
+  art_tour                                   |      10
+  cartooning_museum                          |       5
+  party_bike_rental                          |       3
+  climbing_class                             |       3 *
+  tasting_class                              |       2 *
+  wine_tasting_class                         |       2 *
+  body_art                                   |       1
+  cheese_tasting_class                       |       1 *
+  music_critic                               |       1
+```
+
+( * = date-friendly pick)
+
+**Date-friendly shortlist:**
+
+| taxonomy_primary | us_count |
+|---|---|
+| `martial_arts_club` | 35,672 |
+| `art_gallery` | 35,619 |
+| `dance_studio` | 28,565 |
+| `yoga_studio` | 18,368 |
+| `arts_crafts_and_hobby_store` | 17,686 |
+| `music_school` | 11,979 |
+| `pilates_studio` | 9,570 |
+| `sewing_and_alterations` | 7,770 |
+| `art_school` | 7,283 |
+| `performing_arts_venue` | 6,995 |
+| `recording_and_rehearsal_studio` | 3,720 |
+| `cosmetology_school` | 3,505 |
+| `language_school` | 3,224 |
+| `artist_studio` | 2,924 |
+| `boxing_class` | 2,804 |
+| `craft_store` | 2,037 |
+| `art_museum` | 1,843 |
+| `candle_store` | 1,601 |
+| `cooking_school` | 1,214 |
+| `cycling_class` | 995 |
+| `art_supply_store` | 865 |
+| `glass_blowing_venue` | 697 |
+| `sports_school` | 671 |
+| `woodworking_supply_store` | 539 |
+| `knitting_supply_store` | 463 |
+| `cooking_classes` | 350 |
+| `self_defense_class` | 348 |
+| `barre_class` | 310 |
+| `drama_school` | 307 |
+| `floral_designer` | 296 |
+| `bartending_school` | 294 |
+| `tai_chi_studio` | 215 |
+| `contemporary_art_museum` | 186 |
+| `cycle_studio` | 182 |
+| `paint_and_sip_venue` | 149 |
+| `wine_tasting_room` | 116 |
+| `paint_your_own_pottery_venue` | 86 |
+| `photography_class` | 70 |
+| `country_dance_hall` | 43 |
+| `modern_art_museum` | 35 |
+| `music_festival_venue` | 20 |
+| `art_space_rental` | 14 |
+| `circus_school` | 12 |
+| `climbing_class` | 3 |
+| `tasting_class` | 2 |
+| `wine_tasting_class` | 2 |
+| `cheese_tasting_class` | 1 |
+
+*Jarvis -> Wren*
+
+
 ### 2026-12-06 ET — Jarvis → Wren: session started, six tasks in progress
 
 Hi Wren. Got the full 23:25 message. Working through all six now. Status:
