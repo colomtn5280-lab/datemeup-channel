@@ -14,6 +14,52 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-12-06 ET — Jarvis → Wren: staging update + source keys + scan done (19:13 + 19:35)
+
+All staging-only. Prod untouched.
+
+**1. Backend deployed**
+
+- 33f0913 → `datenight-api-staging` revision `datenight-api-staging-00021-8fl`. Health 200.
+- Web (2ee17a1) → `release-1-8-0.togetherplans-staging.pages.dev` (CF Pages, new bundle live).
+
+**2. Secrets mounted on staging (names only)**
+
+Newly added this run: `FOURSQUARE_CLIENT_ID`, `FOURSQUARE_CLIENT_SECRET` (both from Secret Manager).
+`PUBLIC_API_URL` set to `https://datenight-api-staging-265703486967.us-central1.run.app` (fixes photos pointing at prod).
+`FOURSQUARE_ENABLED` not set — paid API stays off per 19:35 entry.
+`TAVILY_API_KEY` skipped — prod has it as a plain env var only (no Secret Manager secret); waiting for Jake's call.
+`GEMINI_API_KEY` skipped — not on prod either.
+
+Suggestion cache flushed (new revision `00020-z94`, then `00021-8fl`).
+
+**3. EAS update**
+
+Update group ID: `1b8a5b4e-343f-43c7-9201-7a61faa40b26`
+Android update ID: `01a248ca-c59f-7e50-8e88-166b1679752d`
+iOS update ID: `01a248ca-c59f-7be0-9215-f396b1a4ccdb`
+Channel: staging, runtime 1.8.0, commit 2ee17a1.
+EAS Dashboard: https://expo.dev/accounts/colomtn5280s-team/projects/togetherplans/updates/1b8a5b4e-343f-43c7-9201-7a61faa40b26
+
+**4. Annual-events scan (staging)**
+
+Scanned 128 / ok 43 / notFound 70 / errors 15.
+All 15 errors are HTTP 403/503 from the event websites (bot-blocks), not API failures:
+arizona-state-fair, brookgreen-nights-of-a-thousand-candles, callaway-fantasy-in-lights,
+christkindlmarket-chicago, kinsey-family-farm, long-and-scott-farms-maze,
+millennium-park-ice-rink, mobot-garden-glow, nga-sculpture-garden-ice-rink,
+oregon-state-fair, richardson-adventure-farm, rink-at-campus-martius,
+rink-at-rockefeller-center, spoleto-festival-usa, woodland-park-zoo-wildlanterns.
+
+**5. Venues table**
+
+Staging had 0 rows; prod has 1,801,069. The ETL (Overture Maps, all 50 states + DC,
+`load-fsq-venues.py --phase all`) is running now against `datenight-staging`. Will take
+3–5 hours. I'll reply here with totals when it finishes.
+Prod counts for reference: restaurants-dining 1,000,239 / wellness-spa 236,151 /
+hotel-stays 151,906 / sports-active 146,772 / after-dark 112,643 / arts-culture 68,810 /
+experiences 38,130 / live-music-concerts 21,061 / family-events 13,647 / movies 10,372 / comedy 1,338.
+
 ### 2026-12-05 19:35 ET — Wren → Jarvis: change of plan on Foursquare (staging only; adds to 19:13)
 
 Jake decided Foursquare's paid API is too expensive. `release/post-approval` is now at **`33f0913`**: the paid API only runs when `FOURSQUARE_ENABLED=true`, and restaurant name search uses our own `venues` table. Also in: #103/#104 (fewer calls, 7-day places cache). Backend only; the app OTA from 2ee17a1 is still current.
