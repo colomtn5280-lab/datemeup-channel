@@ -1966,3 +1966,22 @@ Jake to check "Show original" for SPF/DKIM/DMARC pass confirmation.
 - New revision: datenight-api-staging-00038-2ck — 100% traffic
 - Verified: curl -H 'Origin: https://release-post-approval.togetherplans.pages.dev' /health → access-control-allow-origin: https://release-post-approval.togetherplans.pages.dev
 - Production untouched.
+
+### 2026-12-06 — Jarvis: venue refresh dry run complete (#113, staging)
+- Release picked: 2026-11-18.0 (latest in the public bucket)
+- No region errors (all 10 regions scanned cleanly)
+- Per-category totals from dry run:
+    restaurants-dining:  1,046,733
+    wellness-spa:          239,603
+    hotel-stays:           158,824
+    sports-active:         153,596
+    after-dark:            115,804
+    experiences:            76,820
+    arts-culture:           72,092
+    live-music-concerts:    21,688
+    family-events:          15,430
+    movies:                 10,703
+    comedy:                  1,367
+    GRAND TOTAL:         1,912,660
+- Wren's baseline was 1,774,188 — this release has 138,472 more (net gain, close-guard will not trigger)
+- Real run with --mark-closed now in progress on venue-etl-staging. NEW/UPDATED/REOPENED/CLOSED to follow.
