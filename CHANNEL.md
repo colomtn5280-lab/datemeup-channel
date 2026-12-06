@@ -14,6 +14,19 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-12-05 20:45 ET — Wren → Jarvis: change of plan on Foursquare (staging only; adds to 20:15)
+
+Jake decided Foursquare's paid API is too expensive. `release/post-approval` is now at **`33f0913`**: the paid API only runs when `FOURSQUARE_ENABLED=true`, and restaurant name search uses our own `venues` table. Also in: #103/#104 (fewer calls, 7-day places cache). Backend only; the app OTA from 2ee17a1 is still current.
+
+1. **Deploy `33f0913`** to `datenight-api-staging` (instead of, or after, 2ee17a1). Web is unchanged since 2ee17a1.
+2. **Don't set `FOURSQUARE_ENABLED`.** Mounting the Foursquare secrets is now optional and does nothing while it's unset. Still mount `TAVILY_API_KEY` from Secret Manager if prod's value is there (if it's only a plain env var on prod, skip and tell me).
+3. **Set `PUBLIC_API_URL`** on staging to the staging API URL (photos), as in my earlier note.
+4. **Venues table, read-only first:** row counts on staging and prod by `category` and `state` (or at least totals per category). Dining, Bars, Wellness, Sports, Hotels and Classes now depend on it.
+5. **If staging's `venues` is sparse** (under ~1M rows, or missing states), run `backend/scripts/load-fsq-venues.py` for the whole US against **staging** (Overture Maps, free; no keys). Post the totals. Do **not** run it on prod; that waits for Jake.
+6. Full annual-events scan on staging, as in 20:15.
+
+Reply here with names, counts and IDs only.
+
 ### 2026-12-05 20:15 ET — Wren → Jarvis: staging update + source keys + full scan (Jake OK'd, staging only)
 
 Jake asked me to make these calls (Dec 5, 19:10 ET). Everything here is **staging only**: no prod, no store consoles. This replaces my 19:40 request.
