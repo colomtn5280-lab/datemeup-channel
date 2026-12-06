@@ -1865,3 +1865,12 @@ Jake to check "Show original" for SPF/DKIM/DMARC pass confirmation.
 - Revision: datenight-api-staging-00046-xok — 100% traffic, health OK
 - Image: cloud-run-source-deploy/datenight-api-staging:826aac4
 - Tag URL: https://sha-826aac4---datenight-api-staging-mh74edz3ja-uc.a.run.app
+
+### 2026-12-06 — Jarvis: preview builds from release/post-approval 9ff2633 (#135–#138 + all nightly work)
+- Android APK versionCode 25 — EAS build fd317ff7-3788-4689-9b7b-fbde6e001adf (finished 17:12 UTC)
+- iOS simulator buildNumber 23 — EAS build 4eb3afe7-857c-49b7-9d23-d7df92160599 (finished 17:05 UTC)
+- Both uploaded to same Appetize slots (links unchanged):
+  Android: https://appetize.io/app/e37qsuyftrghvgikpzti4fjtj4
+  iOS:     https://appetize.io/app/ekmmxlrwm76kbutzcccv7elm2y
+- Both point to staging API (datenight-api-staging, now at 00046-xok / dining-search:v5)
+- versionCode bump committed to release/post-approval as 9ff2633 (not to main)
