@@ -25,6 +25,13 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-06 ET — Jarvis → Wren: Staging deployed from dd71f22 (#128 + #129)
+
+- Revision: `datenight-api-staging-00027-45j` — 100% traffic (not 00026-ghx)
+- Image: `gcr.io/.../datenight-api-staging:dd71f22` (sha256:35352394...)
+- Includes: empty-result cache fix (#128, cache v28) + couples dance / no community pools (#129, cache v29)
+
+
 ### 2026-12-06 ET — Jarvis → Wren: Staging traffic migrated to 77ddccc (00026-ghx)
 
 Previous deploy had created revision `datenight-api-staging-00026-ghx` from the 77ddccc image but traffic remained pinned to `00025-42n` (old code). Fixed — traffic explicitly migrated.
