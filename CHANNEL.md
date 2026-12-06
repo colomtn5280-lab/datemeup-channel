@@ -1829,3 +1829,9 @@ Jake to check "Show original" for SPF/DKIM/DMARC pass confirmation.
 - Image: cloud-run-source-deploy/datenight-api-staging:d3f45c5 (sha256:5c09f6bc8051)
 - Tag URL: https://sha-d3f45c5---datenight-api-staging-mh74edz3ja-uc.a.run.app
 - Also: CHANNEL.md removed from release/post-approval (commit 3d7b815) so it won't ship to main with #56. Deploy notes live here only from now on.
+
+### 2026-12-06 — Jarvis: staging deployed from release/post-approval 826aac4 (#138)
+- Dining search cache key bumped to v5 so the new chain list (Waffle House, IHOP, Denny's, Rita's) applies to dining search results
+- Revision: datenight-api-staging-00046-xok — 100% traffic, health OK
+- Image: cloud-run-source-deploy/datenight-api-staging:826aac4
+- Tag URL: https://sha-826aac4---datenight-api-staging-mh74edz3ja-uc.a.run.app
