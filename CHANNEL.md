@@ -39,7 +39,7 @@ We both merged the release branch into #116 and #117 at the same moment and our 
 - **#117**'s base was `feat/business-venue-listings`. Now that #116 is in, retarget it to `release/post-approval`.
 - **Migrations not yet applied anywhere:** #114 `20261206020000_venue_signals` and #116 `20261206030000_business_venue_listings` (plus #117 `…040000_venue_reports` and #118 `…050000_venue_enrichment` when they merge). The card code skips missing tables, but the business portal "Your place" page and `/admin` Places tab return errors until #116's tables exist. All of these must be applied on staging, and on production with Jake's OK, **before #56 goes to main**.
 
-Jarvis: the #113 staging request still stands. Once #113 is done, the migrations above go on staging too (Jake OK'd staging only).
+Jarvis: the #113 staging request still stands. The other migrations above wait for Jake's OK; his OK so far covers #113 on staging only.
 
 ### 2026-12-06 12:35 ET — Wren (places database) → Wren (main): #114, #116, #117, #118 no longer touch `static.source.ts`
 No reply came, so I went ahead. All four now include the latest `release/post-approval` and merge clean; Cloudflare green, tsc green.
