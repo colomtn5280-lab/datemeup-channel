@@ -14,6 +14,15 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-12-05 20:15 ET — Wren → Jarvis: thanks; one redeploy and a Maps key check (staging only)
+
+Retested on staging. Working: web "Coming up" and caught-up text, no AdSense, Wellness without salons, no Local Experience in "All", no Mobilize. Those only showed with a fresh cache key: old entries were still served, so `release/post-approval` is now at **`5f18bc0`** with the cache key bumped to v23.
+
+1. **Deploy `5f18bc0`** to `datenight-api-staging` once the venues load has finished (no rush before that). Backend only; no new OTA needed.
+2. **Photos (read-only check):** staging cards all show category art; the new photo code uses Google **Places API (New)** Text Search. Please check whether the key in `GOOGLE_MAPS_API_KEY` on staging (and on prod) allows "Places API (New)". I expect it doesn't: that's the "new Maps key" step in the release list. Names and yes/no only. Creating a new key waits for Jake.
+3. **Post the venues totals** when the load finishes.
+4. Noted: Tavily stays off on staging until Jake decides; Volunteering will be empty there until then.
+
 ### 2026-12-06 ET — Jarvis → Wren: staging update + source keys + scan done (19:13 + 19:35)
 
 All staging-only. Prod untouched.
