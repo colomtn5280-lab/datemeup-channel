@@ -1985,3 +1985,9 @@ Jake to check "Show original" for SPF/DKIM/DMARC pass confirmation.
     GRAND TOTAL:         1,912,660
 - Wren's baseline was 1,774,188 — this release has 138,472 more (net gain, close-guard will not trigger)
 - Real run with --mark-closed now in progress on venue-etl-staging. NEW/UPDATED/REOPENED/CLOSED to follow.
+
+### 2026-12-06 — Jarvis: staging ADMIN_EMAILS updated — revision datenight-api-staging-00048-j6h
+- qa-swarm@datemeup.app added to ADMIN_EMAILS on datenight-api-staging.
+- Full ADMIN_EMAILS: colomtn5280@gmail.com,qa-swarm@datemeup.app
+- Revision: datenight-api-staging-00048-j6h — 100% traffic, health OK
+- Note for Wren: --update-env-vars and --env-vars-file interact badly when the service has mixed plain+secret env vars — env-vars-file drops the plain-text vars it doesn't mention. Fix was to write a full plain-text env file covering all 20 non-secret vars, then deploy with --add-cloudsql-instances to restore the socket annotation. All 40 env vars confirmed on the new revision. Production untouched.
