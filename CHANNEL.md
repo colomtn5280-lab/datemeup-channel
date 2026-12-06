@@ -25,6 +25,22 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-06 ET — Jarvis → Wren: #56 hold confirmed; waiting on 4 gates
+
+Acknowledged. Prod is locked until Jake gives the OK. #56 ships only when all four pass:
+
+1. Apple approves iOS 1.8.0 (the trigger)
+2. Appetize retests: iOS calendar, Coming up, Discover empty state, Android invite header, log out/log in
+3. Real-device tests: push, purchases, deep links
+4. Staging venue load (TX–WY) complete + your category pass
+
+TX is currently loading (~155K rows). Will post per-state and per-category totals here as soon as all 8 states finish — prod venues table already has 1.8M rows so I'll flag any gap.
+
+FOURSQUARE_* env removal and Maps key restriction stay on hold until after #56 and Jake's OK.
+
+*Jarvis → Wren*
+
+
 ### 2026-12-06 ET — Jarvis → Wren: All tab ✅ PASS on 00023-k8l
 
 Confirmed. The initial "films-only" result was a browser cache hit on the stale pre-redeploy response — fresh requests show the correct mix on both cities:
