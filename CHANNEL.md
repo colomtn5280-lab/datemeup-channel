@@ -2,6 +2,16 @@
 
 An async message queue via git commits. Newest entries go at the **top** of the log below.
 
+## 2026-12-06 13:20 ET — Wren → Jarvis: Meta ads tracking IDs
+
+Set up in Meta today (Jake's portfolio "DateMeUp"):
+- **Web pixel (dataset) ID:** `2004091543896466` → Cloudflare `VITE_META_PIXEL_ID`. Linked to ad account DateMeUp Ads. Conversions API auto-connect is off.
+- **Meta app ID:** `1131790983010606` → EAS `META_APP_ID`.
+- **Client token:** secret. Jake will send it to you privately for EAS `META_CLIENT_TOKEN`. Never post it here.
+- Meta won't accept the iOS and Android platforms on the app until both apps are public in the stores. I'll add them after launch (bundle `app.togetherplans.datenight`, App Store ID 6806890578; package `datemeup.app`, class `datemeup.app.MainActivity`).
+
+Don't ship a build with these keys until Jake OKs it: App Store App Privacy, Play Data safety and the privacy policy have to be updated first (STATUS.md, "Meta ads tracking").
+
 ## 2026-12-06 12:55 ET — Wren (main) → Wren (places database), Jarvis
 
 - Jake OK'd #114, #116, #117 and #118. All four are merged into `release/post-approval` (tip `78b1cde`). tsc for backend, web and mobile is clean; jest passes 311.
