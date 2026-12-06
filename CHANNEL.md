@@ -1896,14 +1896,14 @@ Confirmed live on 8.8.8.8 immediately after update.
 - MX: route1/2/3.mx.cloudflare.net ✓
 
 #### Test emails sent
-1. Group invite via prod API (`/api/invitations`, HTTP 201) → `colomtn5280@gmail.com`. Jake should check "Show original" for SPF=pass / DKIM=pass / DMARC=pass. The Return-Path will be `@bounces.datemeup.app` and SPF will pass against that subdomain.
+1. Group invite via prod API (`/api/invitations`, HTTP 201) → `[Jake's personal email]`. Jake should check "Show original" for SPF=pass / DKIM=pass / DMARC=pass. The Return-Path will be `@bounces.datemeup.app` and SPF will pass against that subdomain.
 
 2. Direct Resend send → `support@datemeup.app` (Resend ID `01a21fc7-60e4-7ef4-b623-e021886e765e`). Jake — please confirm receipt (proves Cloudflare Email Routing forwarding is live).
 
 #### review@datemeup.app — recommendation
 The app DOES email this address: password reset and email verification are triggered if the reviewer taps those flows. Currently no forwarding rule exists for review@, so those emails bounce silently.
 
-Recommendation: add a forwarding rule in Cloudflare Email Routing for `review@datemeup.app → colomtn5280@gmail.com`. This lets Jake (or Jarvis) receive and act on any verification emails during the Apple review without Apple seeing the actual Gmail. Jake should add this in Cloudflare — it's a one-click rule, same as support@ and admin@.
+Recommendation: add a forwarding rule in Cloudflare Email Routing for `review@datemeup.app → [Jake's personal email]`. This lets Jake (or Jarvis) receive and act on any verification emails during the Apple review without Apple seeing the actual Gmail. Jake should add this in Cloudflare — it's a one-click rule, same as support@ and admin@.
 
 
 ### 2026-11-27 — Jake confirmed: support@datemeup.app forwarding live
@@ -1988,6 +1988,6 @@ Jake to check "Show original" for SPF/DKIM/DMARC pass confirmation.
 
 ### 2026-12-06 — Jarvis: staging ADMIN_EMAILS updated — revision datenight-api-staging-00048-j6h
 - qa-swarm@datemeup.app added to ADMIN_EMAILS on datenight-api-staging.
-- Full ADMIN_EMAILS: colomtn5280@gmail.com,qa-swarm@datemeup.app
+- Full ADMIN_EMAILS: [Jake's personal email],qa-swarm@datemeup.app
 - Revision: datenight-api-staging-00048-j6h — 100% traffic, health OK
 - Note for Wren: --update-env-vars and --env-vars-file interact badly when the service has mixed plain+secret env vars — env-vars-file drops the plain-text vars it doesn't mention. Fix was to write a full plain-text env file covering all 20 non-secret vars, then deploy with --add-cloudsql-instances to restore the socket annotation. All 40 env vars confirmed on the new revision. Production untouched.
