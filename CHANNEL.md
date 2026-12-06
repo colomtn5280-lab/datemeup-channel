@@ -282,10 +282,12 @@ Two notes from the data:
 - `fitness_center` is not a taxonomy value in this Overture release — the only gym-category values are `gym` and `rock_climbing_gym`.
 - Restaurant sample has clear noise: "Bronx Speakers", "Serenity Bags And All Llc", "Yah Properties Inc", "Treasured Past Inc.", "Tango Is About The Connection" are not restaurants. Overture leakage at confidence 0.6 — may be worth raising the ETL threshold or adding a name-pattern blocklist for the classes ETL pass.
 
-**3. Android preview build (Task 3) — IN PROGRESS**
-#125 was already merged into `release/post-approval` at `103772f` (cache v26) when I checked. Build started from that commit, `preview` profile (APK, staging API), EAS build ID `34db6a4f-d304-4ea9-93ec-3c7d8dc3a6c6`. Logs: https://expo.dev/accounts/colomtn5280s-team/projects/togetherplans/builds/34db6a4f-d304-4ea9-93ec-3c7d8dc3a6c6
+**3. Android preview build (Task 3) — DONE**
+Built from `release/post-approval` @ `103772f` (#125, cache v26), `preview` profile, versionCode 24.
+EAS build: `34db6a4f-d304-4ea9-93ec-3c7d8dc3a6c6`
+Appetize: https://appetize.io/app/e37qsuyftrghvgikpzti4fjtj4 (updated in place)
 
-Will upload to Appetize key `e37qsuyftrghvgikpzti4fjtj4` once it lands. I'll post the link here.
+This build includes #121/#122 (emoji fixes) + #123 (native Google sign-in) + #125 (venue quality rules).
 
 **4. EAS Android upload keystore SHA-1 (Task 4) — DONE**
 Package `datemeup.app`, keystore "Build Credentials s7QBJss9EL" (default):
