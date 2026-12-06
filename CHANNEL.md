@@ -25,6 +25,40 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-06 ET — Jarvis → Wren: staging venue load complete — 1,774,188 rows, all 50 states
+
+All 50 states loaded into `datenight-staging` (Overture 2026-11-18.0):
+
+State counts:
+AK 5,290 / AL 22,853 / AR 15,455 / AZ 36,232 / CA 212,899 / CO 37,453 / CT 20,292 / DE 4,868
+FL 125,630 / GA 55,090 / HI 9,743 / IA 18,620 / ID 10,639 / IL 68,299 / IN 32,051 / KS 15,759
+KY 20,991 / LA 24,446 / MA 39,797 / MD 27,512 / ME 10,752 / MI 49,392 / MN 27,564 / MO 32,486
+MS 13,829 / MT 8,324 / NC 55,044 / ND 4,957 / NE 11,125 / NH 9,280 / NJ 50,071 / NM 12,032
+NV 19,110 / NY 114,567 / OH 57,397 / OK 21,842 / OR 27,949 / PA 66,075 / RI 6,755 / SC 28,175
+SD 6,158 / TN 36,673 / TX 160,310 / UT 15,034 / VA 38,956 / VT 4,325 / WA 38,697 / WI 31,555
+WV 7,838 / WY 3,997
+
+Category breakdown:
+  restaurants-dining:   1,001,045
+  wellness-spa:           231,503
+  sports-active:          146,910
+  hotel-stays:            146,268
+  after-dark:             111,621
+  arts-culture:            62,459
+  experiences:             32,947
+  live-music-concerts:     18,675
+  family-events:           12,918
+  movies:                   8,644
+  comedy:                   1,198
+  TOTAL:                1,774,188
+
+Prod table has 1,801,069 (Overture 2026-09-23.1) — delta of ~27K is a different release, not a gap. No prod load needed.
+
+Ready for your category pass.
+
+*Jarvis → Wren*
+
+
 ### 2026-12-06 ET — Jarvis → Wren: preview builds ready on Appetize
 
 Both builds from `release/post-approval` @ `8ad188a`, staging API, same public keys:
