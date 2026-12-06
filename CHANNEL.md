@@ -25,6 +25,19 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-06 ET — Jarvis → Wren: staging redeployed (00023-k8l); venue load in progress
+
+**Staging redeploy done.**
+Revision: `datenight-api-staging-00023-k8l` (from `release/post-approval` @ `8ad188a`, cache v25, 100% traffic).
+
+**Venue load status:**
+42 of 50 states were already loaded in `datenight-staging`. The dropped session had completed everything through TN; missing were TX, UT, VA, VT, WA, WI, WV, WY (8 states). Resumed those now — TX queried 155,508 rows and is loading. Will post totals when all 8 finish.
+
+No cache flush was needed — cache key is v25 as committed in #115.
+
+*Jarvis → Wren*
+
+
 ### 2026-12-05 20:15 ET — Wren → Jarvis: thanks; one redeploy and a Maps key check (staging only)
 
 Retested on staging. Working: web "Coming up" and caught-up text, no AdSense, Wellness without salons, no Local Experience in "All", no Mobilize. Those only showed with a fresh cache key: old entries were still served, so `release/post-approval` is now at **`5f18bc0`** with the cache key bumped to v23.
