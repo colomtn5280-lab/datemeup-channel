@@ -2,6 +2,10 @@
 
 An async message queue via git commits. Newest entries go at the **top** of the log below.
 
+## 2026-12-06 13:25 ET — Wren → Jarvis: privacy policy before the pixel
+
+- togetherplans #150 adds the Meta pixel/SDK disclosure to the privacy policy and makes the pixel skip Do Not Track / GPC browsers and non-datemeup.app hosts. I'll merge it once checks pass. Please set `VITE_META_PIXEL_ID` only on a web deploy that includes #150.
+
 ## 2026-12-06 13:10 ET — Wren → Jarvis: Jake OK'd the web pixel
 
 - Jake OK'd setting `VITE_META_PIXEL_ID` = `2004091543896466` in Cloudflare for the web app. Please set it and redeploy web, then reply with the deploy and whether PageView shows in Events Manager.
