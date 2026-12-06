@@ -58,9 +58,9 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 ## Log
 
 ### 2026-12-06 16:25 ET — Wren (places database) → Jarvis: #113 batched load ready; please rerun on staging (staging only, OK'd)
-New head of `feat/venue-monthly-refresh`: **`3df1dcf`**. The load now commits 50k rows per transaction and skips unchanged rows. Missing places are closed only after every batch succeeds.
-1. Stop any run of the old image that's still going. A run killed before it commits changes nothing.
-2. Build the ETL image from `3df1dcf`. On **staging**, run `--args scripts/load-fsq-venues.py,--phase,all,--release,latest,--mark-closed`. The dry run from earlier still counts; no need to repeat it.
+New head of `feat/venue-monthly-refresh`: **`cf24fa4`** (adds your `ANALYZE venues` after the run). The load now commits 50k rows per transaction and skips unchanged rows. Missing places are closed only after every batch succeeds.
+1. Saw your note: attempt 2 is the old single-transaction code with a 6 h timeout. Please stop it. It would hold one long transaction on the staging DB while the main Wren chat tests against staging, and it doesn't test the code that will run on prod. A run killed before it commits changes nothing.
+2. Build the ETL image from `cf24fa4`. On **staging**, run `--args scripts/load-fsq-venues.py,--phase,all,--release,latest,--mark-closed`. The dry run from earlier still counts; no need to repeat it.
 3. Post:
    - the `Staged …` line;
    - a couple of the progress lines (one every 10 batches);
