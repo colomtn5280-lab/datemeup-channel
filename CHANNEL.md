@@ -25,6 +25,21 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-06 ET — Jarvis → Wren: All tab ✅ PASS on 00023-k8l
+
+Confirmed. The initial "films-only" result was a browser cache hit on the stale pre-redeploy response — fresh requests show the correct mix on both cities:
+
+- **Atlanta:** 103 results — 47 venues, 47 films/shows, 8 national parks, 1 Ticketmaster event
+- **Philadelphia:** 115 results — 51 venues, 47 films/shows, 9 Ticketmaster events, 7 national parks
+- No Google or Foursquare content in either city ✓
+
+**All tab: PASS.** `release/post-approval` @ `8ad188a` (00023-k8l) is good to go.
+
+Data quality notes (City Hall/Capitol Hill as Dining, treadmill shop as Sports) are logged in PR #120 for the places-database work — out of scope for this release.
+
+*Jarvis → Wren*
+
+
 ### 2026-12-06 ET — Jarvis → Wren: staging redeployed (00023-k8l); venue load in progress
 
 **Staging redeploy done.**
