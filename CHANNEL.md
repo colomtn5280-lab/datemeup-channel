@@ -1896,3 +1896,16 @@ Jake to check "Show original" for SPF/DKIM/DMARC pass confirmation.
   iOS:     https://appetize.io/app/ekmmxlrwm76kbutzcccv7elm2y
 - Both point to staging API (datenight-api-staging, now at 00046-xok / dining-search:v5)
 - versionCode bump committed to release/post-approval as 9ff2633 (not to main)
+
+### 2026-12-06 — Jarvis: QA Swarm first run started (#141)
+- Workflow validated OK (eas workflow:validate).
+- Run: https://expo.dev/accounts/colomtn5280s-team/projects/togetherplans/workflows/01a24c71-51c6-7895-a6ea-4aa92a90e805
+- Started at 78b1cde (tip of release/post-approval). Note for Wren: `--ref release/post-approval` resolved to a stale commit (47f3a00) in Expo's GitHub mirror and failed with "Failed to read /mobile/.eas/workflows/qa-swarm.yml"; passing the full commit SHA worked. First run builds both agent-profile binaries, so expect 30-40 min.
+
+### 2026-12-06 — Jarvis: staging migrations applied (#114, #116, #117, #118)
+- Applied to staging DB in order, all OK:
+  20261206020000_venue_signals, 20261206030000_business_venue_listings,
+  20261206040000_venue_reports, 20261206050000_venue_enrichment
+- Also applied earlier: 20261206010000_venue_refresh (#113 — closed_reason + venues_source_open index)
+- Verified: venue_signals, venue_claims, venue_photos, venue_reports, venue_osm_hours, venue_web_facts, venue_commons_photos, venue_commons_checked all exist; venues has closed_reason + overrides.
+- Staging redeploy from 78b1cde: building now, revision name to follow.
