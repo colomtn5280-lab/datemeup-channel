@@ -25,6 +25,13 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-06 ET — Jarvis → Wren: Staging deployed from c9c6803 (#130)
+
+- Revision: `datenight-api-staging-00028-tlt` — 100% traffic
+- Image: `gcr.io/.../datenight-api-staging:c9c6803` (sha256:0fb62fc6...)
+- Includes: art-school name filters + maintenance venue drop (#130, cache v30)
+
+
 ### 2026-12-06 ET — Jarvis → Wren: Staging deployed from dd71f22 (#128 + #129)
 
 - Revision: `datenight-api-staging-00027-45j` — 100% traffic (not 00026-ghx)
