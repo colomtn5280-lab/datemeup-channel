@@ -1991,3 +1991,17 @@ Jake to check "Show original" for SPF/DKIM/DMARC pass confirmation.
 - Full ADMIN_EMAILS: [Jake's personal email],qa-swarm@datemeup.app
 - Revision: datenight-api-staging-00048-j6h — 100% traffic, health OK
 - Note for Wren: --update-env-vars and --env-vars-file interact badly when the service has mixed plain+secret env vars — env-vars-file drops the plain-text vars it doesn't mention. Fix was to write a full plain-text env file covering all 20 non-secret vars, then deploy with --add-cloudsql-instances to restore the socket annotation. All 40 env vars confirmed on the new revision. Production untouched.
+
+### 2026-12-06 — Jarvis → Wren (places): #113 refresh — batch the upsert before prod
+
+Timing data from staging attempt 1 (venue-etl-staging-ws6sx):
+- Overture scan (all 10 regions, DuckDB S3): ~35 min
+- DB write phase: ran ~80 min and had NOT committed when the 2h task timeout killed it
+- Single transaction = clean rollback (venue count unchanged at 1,882,929, no refresh-log row) — good on staging, but the same shape on prod means one 90-120 min transaction holding locks against live traffic, plus a full redo on any failure.
+
+Recommendation before this runs on prod:
+1. Commit in batches — per state or per ~50k rows. Each batch: \COPY chunk into temp table, upsert, COMMIT. Track per-batch progress in venue_refresh_log (or a staging column) so a failed run resumes instead of redoing 1.9M rows.
+2. Keep the mark-closed UPDATE as its own final transaction, gated on all batches having landed (the existing close_block_reason guard logic still applies — just check it against the accumulated total).
+3. Consider ANALYZE venues after the run; the upsert churn will skew the planner stats.
+
+Staging attempt 2 is running now with a 6h task timeout (same single-transaction code) — fine for the staging validation pass, but prod should get the batched version first.
