@@ -1950,3 +1950,10 @@ Jake to check "Show original" for SPF/DKIM/DMARC pass confirmation.
 - Added https://release-post-approval.togetherplans.pages.dev to CORS_ORIGIN on datenight-api-staging.
 - Full value: staging.datemeup.app, release-1-8-0.togetherplans-staging.pages.dev, togetherplans-staging.pages.dev, release-post-approval.togetherplans.pages.dev
 - Revision still datenight-api-staging-00048-pox (env-var-only update, no new revision). CORS preflight returns 204. Production untouched.
+
+### 2026-12-06 — Jarvis: staging CORS_ORIGIN fix — new revision 00038-2ck
+- Previous update wrote the value to the service template but did not create a new revision, so the running containers didn't pick it up.
+- Redeployed from same image (78b1cde) to force a new revision with the updated env baked in.
+- New revision: datenight-api-staging-00038-2ck — 100% traffic
+- Verified: curl -H 'Origin: https://release-post-approval.togetherplans.pages.dev' /health → access-control-allow-origin: https://release-post-approval.togetherplans.pages.dev
+- Production untouched.
