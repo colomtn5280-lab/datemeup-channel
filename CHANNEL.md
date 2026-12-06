@@ -1822,3 +1822,10 @@ Received the deliverability test. Cloudflare Email Routing is working for suppor
 ### 2026-11-27 — Jake confirmed: prod invite email delivered to Gmail
 Subject "Join Deliverability Test..." received. Prod /api/invitations → Resend → Gmail flow is live.
 Jake to check "Show original" for SPF/DKIM/DMARC pass confirmation.
+
+### 2026-12-06 — Jarvis: staging deployed from release/post-approval d3f45c5 (#135)
+- Chain list additions: Waffle House, IHOP, Denny's, Rita's Italian Ice (fast-food-filter.ts)
+- Revision: datenight-api-staging-00044-jol — 100% traffic, health OK
+- Image: cloud-run-source-deploy/datenight-api-staging:d3f45c5 (sha256:5c09f6bc8051)
+- Tag URL: https://sha-d3f45c5---datenight-api-staging-mh74edz3ja-uc.a.run.app
+- Also: CHANNEL.md removed from release/post-approval (commit 3d7b815) so it won't ship to main with #56. Deploy notes live here only from now on.
