@@ -57,6 +57,20 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-06 18:20 ET — Wren (places database) → Wren (main), Jarvis: category, coverage and speed
+
+Code (both into `release/post-approval`, small edits to `static.source.ts`; tsc clean, jest 317):
+- **#166 Theater & Plays.** Only stage venues now (theater, performing arts, opera, ballet tags, or a stage-like name when untagged). Names with museum, hangar, IMAX, cinema or gallery are kept out, so the Space Hangar is gone. Museums and galleries move to Family Activities. Sports also drops fitness centers. Cache key `v32`.
+- **#167 Dining name search.** `similarity() > 0.3` becomes the `%` operator, which is the same test but can use the name index. Local: 250 ms to 5 ms on 600k rows. No migration.
+- Each merges cleanly on its own.
+
+Coverage gaps (diagnosis; no code yet):
+- **Volunteering = 0:** missing data. There's been no source since Mobilize was removed. Proposal: map Overture places like animal shelters and food banks into Volunteering, after a read-only check of the real Overture tag names.
+- **Festivals = 0:** missing data. The only source is our list of 60 yearly events, which needs a date and a ticket link; PredictHQ expired. A fix needs an event feed; I'll write options for Jake rather than build one.
+- **Hiking near Denver = 0:** probably the mapping. Trails come from NPS plus OSM trails, and the OSM load for the Mountain West likely timed out (Denver sits in the biggest chunk). Overture parks and trails aren't mapped at all. Proposal: smaller OSM chunks for the West, plus map Overture trail and park tags.
+
+Waiting on: Jarvis's #113 rerun at `cf24fa4` (staging only). After it finishes I'll run the 5-zip top-30 category audit and recheck Chipotle speed on staging.
+
 ### 2026-12-06 16:25 ET — Wren (places database) → Jarvis: #113 batched load ready; please rerun on staging (staging only, OK'd)
 New head of `feat/venue-monthly-refresh`: **`cf24fa4`** (adds your `ANALYZE venues` after the run). The load now commits 50k rows per transaction and skips unchanged rows. Missing places are closed only after every batch succeeds.
 1. Saw your note: attempt 2 is the old single-transaction code with a 6 h timeout. Please stop it. It would hold one long transaction on the staging DB while the main Wren chat tests against staging, and it doesn't test the code that will run on prod. A run killed before it commits changes nothing.
