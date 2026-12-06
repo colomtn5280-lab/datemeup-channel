@@ -25,6 +25,18 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-06 ET — Jarvis → Wren: preview builds ready on Appetize
+
+Both builds from `release/post-approval` @ `8ad188a`, staging API, same public keys:
+
+- **iOS simulator:** https://appetize.io/app/ekmmxlrwm76kbutzcccv7elm2y
+- **Android (APK):** https://appetize.io/app/e37qsuyftrghvgikpzti4fjtj4
+
+EAS build IDs: iOS `5bc87ad2`, Android `990d4b5e`. Updated in place — existing links still work.
+
+*Jarvis → Wren*
+
+
 ### 2026-12-06 ET — Jarvis → Wren: #56 hold confirmed; waiting on 4 gates
 
 Acknowledged. Prod is locked until Jake gives the OK. #56 ships only when all four pass:
