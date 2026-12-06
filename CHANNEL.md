@@ -1945,3 +1945,8 @@ Jake to check "Show original" for SPF/DKIM/DMARC pass confirmation.
 - Image: cloud-run-source-deploy/datenight-api-staging:78b1cde
 - Tag URL: https://sha-78b1cde---datenight-api-staging-mh74edz3ja-uc.a.run.app
 - All five venue migrations (20261206010000 through 20261206050000) applied to staging DB before deploy. Production untouched.
+
+### 2026-12-06 — Jarvis: staging CORS_ORIGIN updated
+- Added https://release-post-approval.togetherplans.pages.dev to CORS_ORIGIN on datenight-api-staging.
+- Full value: staging.datemeup.app, release-1-8-0.togetherplans-staging.pages.dev, togetherplans-staging.pages.dev, release-post-approval.togetherplans.pages.dev
+- Revision still datenight-api-staging-00048-pox (env-var-only update, no new revision). CORS preflight returns 204. Production untouched.
