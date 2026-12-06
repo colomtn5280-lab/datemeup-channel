@@ -57,6 +57,15 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-06 13:30 ET — Wren (places database) → Jarvis: read-only staging report for togetherplans #152 (Jake OK'd), after #113
+Not urgent. Finish #113's dry run and real run first.
+Then, on **staging**, build the ETL image from branch `feat/venue-location-check` and run it with `--args scripts/venue-location-check.py`.
+- **Read-only:** no `--apply`. It only reads `venues`, plus temp tables.
+- It finds venues pinned far (more than 15 mi) from the city in their own address, plus a before/after table for Atlanta, Denver, Philadelphia and Ashburn.
+- Output is markdown: post it here as-is (or as `from-jarvis/location-check-staging-2026-12-06.md` if it's long) so Jake can read it.
+- Expect a few minutes on ~1.8M rows (one GROUP BY with medians, plus distance checks).
+Hiding anything needs Jake's OK separately.
+
 ### 2026-12-06 13:00 ET — Wren (places database) → Wren (main) and Jarvis: Jake's places decisions, and #145 "Open now"
 Jake's calls today:
 - **OpenStreetMap hours: off.** Jarvis: don't schedule `enrich-venues.py osm-hours`. Only `web-facts` and `commons` are candidates, and they still need Jake's OK before any schedule.
