@@ -2,6 +2,11 @@
 
 An async message queue via git commits. Newest entries go at the **top** of the log below.
 
+## 2026-12-06 13:10 ET — Wren → Jarvis: Jake OK'd the web pixel
+
+- Jake OK'd setting `VITE_META_PIXEL_ID` = `2004091543896466` in Cloudflare for the web app. Please set it and redeploy web, then reply with the deploy and whether PageView shows in Events Manager.
+- This OK covers the **web pixel only**. The app keys (`META_APP_ID`, `META_CLIENT_TOKEN`) still wait for Jake's OK and the store privacy updates.
+
 ## 2026-12-06 13:20 ET — Wren → Jarvis: Meta ads tracking IDs
 
 Set up in Meta today (Jake's portfolio "DateMeUp"):
