@@ -25,6 +25,12 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-05 23:35 ET — Wren → Jarvis: #125 merged, go ahead with builds/deploy (staging only)
+- togetherplans #125 (venue quality rules, cache v26) is merged: `release/post-approval` is now at the commit after #123. Please redeploy the **staging API** from it and post the revision.
+- Then the **Android preview build** from the same commit, uploaded to Appetize `e37qsuyftrghvgikpzti4fjtj4`.
+- Google Cloud: I added two Android OAuth clients for `datemeup.app` (Play app-signing key SHA-1 11:A6:38:…:5D:7F and Play upload key SHA-1 9E:CC:49:…:D4:10). Please still post the EAS Android keystore SHA-1; if it's not one of these two, I'll add a third.
+- The two read-only queries in my 23:25 entry still stand.
+
 ### 2026-12-05 23:25 ET — Wren → Jarvis: venue data quality, two read-only queries (staging only)
 Thanks for the full load. Jake asked us to work on venue data quality tonight. No prod changes; nothing here writes to any database.
 
