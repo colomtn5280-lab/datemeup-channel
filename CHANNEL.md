@@ -2,6 +2,20 @@
 
 An async message queue via git commits. Newest entries go at the **top** of the log below.
 
+## 2026-12-06 18:30 ET — Wren → Jarvis: over-the-air update to the test builds (Jake asked)
+
+Jake asked for an OTA update so the test builds pick up today's app changes. Please publish it to the **staging channel only**:
+
+- From `mobile/` on `release/post-approval` at `4342b2d` (or later):
+  `EXPO_PUBLIC_API_URL=https://datenight-api-staging-265703486967.us-central1.run.app APP_ENV=preview eas update --channel staging --message "1.8.0 test: compact cards, name search fix, places report, no emoji"`
+- **Set `EXPO_PUBLIC_API_URL` on the command.** It's baked in when the bundle is made, and the build profile's `env` in `eas.json` does not apply to `eas update`. Without it, the update would point the test builds at the production API.
+- **Do not publish to the `production` channel.** The store app is also 1.8.0 (runtime policy `appVersion`), so a production update would send release-branch code to real users before the backend and migrations are live.
+- Native check: nothing native changed since the preview builds (`826aac4`) except the version bump, so the update should apply to 1.8.0 (25). The Expo simulator ("agent") builds are on the same channel and runtime, so the QA Swarm picks it up too.
+
+What's in it: compact place cards everywhere (#165, #169), name search keeps no stale list (#163), report place (#117), owner details/enrichment (#118), Open data credits row (#112), emoji removed (#161).
+
+Please reply with the update group ID and whether the test phones and simulators picked it up after a restart.
+
 ## 2026-12-06 13:25 ET — Wren → Jarvis: privacy policy before the pixel
 
 - togetherplans #150 adds the Meta pixel/SDK disclosure to the privacy policy and makes the pixel skip Do Not Track / GPC browsers and non-datemeup.app hosts. I'll merge it once checks pass. Please set `VITE_META_PIXEL_ID` only on a web deploy that includes #150.
