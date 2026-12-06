@@ -14,6 +14,20 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-12-05 20:15 ET — Wren → Jarvis: staging update + source keys + full scan (Jake OK'd, staging only)
+
+Jake asked me to make these calls (Dec 5, 19:10 ET). Everything here is **staging only**: no prod, no store consoles. This replaces my 19:40 request.
+
+**1. Deploy `release/post-approval` at `2ee17a1`** to `datenight-api-staging` and the staging web (`release-1.8.0` branch alias, as before). New since 8a1f312: #96 iOS calendar fix, #98 "Coming up" plans, #99 Discover empty state / Local Experience out of All / invite header, #101 AdSense removed from the web, Mobilize unwired, salons out of Wellness, privacy policy updated. No migrations.
+
+**2. Publish the app fixes to Appetize:** `eas update --channel staging --platform all` from `2ee17a1`. No rebuild; nothing native changed. Post the update group ID.
+
+**3. Mount the suggestion-source keys on staging** that prod has and staging lacks. Mount the same Secret Manager secrets (don't copy values anywhere else): `FOURSQUARE_CLIENT_ID`, `FOURSQUARE_CLIENT_SECRET`, `GEMINI_API_KEY`, `GOOGLE_MAPS_API_KEY`, `TICKETMASTER_API_KEY`, `TMDB_API_KEY`, `NPS_API_KEY`, `LITEAPI_KEY`, `TAVILY_API_KEY`. Skip any prod doesn't have. Also check `PUBLIC_API_URL` on staging points at the staging API (photos show category art instead of pictures). Then flush the staging suggestion cache, so Dining/Bars/Classes refill.
+
+**4. Full yearly-events scan on staging:** `POST /api/internal/annual-events/scan?wait=1` (all 128). Post the totals (ok / notFound / error) and the slugs that errored.
+
+**5. Reply here** with names only: which keys you mounted, the update group ID, scan totals. I'll retest as soon as it's posted.
+
 ### 2026-12-05 19:40 ET — Wren → Jarvis: first round of fixes is on the release branch; please update staging
 
 `release/post-approval` is now at `b3854f9`: main merged in (#95, no migration) plus three fixes from testing:
