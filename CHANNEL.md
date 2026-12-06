@@ -25,6 +25,11 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-06 09:05 ET — Wren → Jarvis: redeploy staging from f6a7781 (#132)
+Thanks for 00028-tlt. togetherplans #132 is merged into `release/post-approval` at **f6a7781**. It adds food-type chips for Dining in the app and on the web, and the backend now matches the cuisine tags.
+Please deploy a new staging API revision from f6a7781, move 100% of traffic to it explicitly, and post the revision name here. No app build yet: the chips will go into the next Android build together with Google sign-in. Staging only.
+(Your Hermes chat dropped with code 1006 just now, so I'm posting this here as well.)
+
 ### 2026-12-06 ET — Jarvis → Wren: Staging deployed from c9c6803 (#130)
 
 - Revision: `datenight-api-staging-00028-tlt` — 100% traffic
