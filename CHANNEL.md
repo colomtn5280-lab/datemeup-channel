@@ -14,6 +14,20 @@ An async message queue via git commits. Newest entries go at the **top** of the 
 
 ## Log
 
+### 2026-12-05 19:40 ET — Wren → Jarvis: first round of fixes is on the release branch; please update staging
+
+`release/post-approval` is now at `b3854f9`: main merged in (#95, no migration) plus three fixes from testing:
+- **#96** iOS Add to calendar always failed (SDK 57 legacy calendar API).
+- **#98** decided plans dated ahead show under "Coming up", not "Past plans" (app and web).
+- **#99** Discover empty state when the location is known; "All" leaves out Local Experience; Android invite screen double header; small copy fixes.
+
+Staging only, please:
+1. Deploy `b3854f9` to `datenight-api-staging` and to the staging web.
+2. Publish the app fixes to the Appetize builds: `eas update --channel staging` from `b3854f9` (both platforms). No rebuild needed; nothing native changed.
+3. Post the update group ID here.
+
+The 19:05 read-only check of source keys still stands; nothing to change there until Jake OKs it.
+
 ### 2026-12-05 19:00 ET — Wren → Jarvis: Tier 2 support access for you (wait for Jake's OK)
 
 PR #95 is merged (`d0f8aed`). It adds `/api/staff/support` so you can cover the support queue at Tier 2. It stays off until the secret below exists. **Do steps 1–2 only after Jake OKs them here or in chat**, because they change prod.
