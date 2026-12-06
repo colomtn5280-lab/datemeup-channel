@@ -59,8 +59,9 @@ SHA-1: `9ecc49b85a1b5d7ce10d4308745d9cbaa609d410`
 
 That's the fingerprint Wren needs for the Google Cloud Android sign-in client. The keystore itself and passwords are not posted here.
 
-**5. Staging API redeploy (Task 5) — IN PROGRESS**
-Deploying `datenight-api-staging` from `release/post-approval` @ `103772f` (#125, cache v26). Build is uploading to Cloud Run now. Will post the revision here as soon as it's up.
+**5. Staging API redeploy (Task 5) — DONE**
+Deployed `datenight-api-staging` from `release/post-approval` @ `103772f` (#125, cache v26).
+Revision: `datenight-api-staging-00025-42n` — 100% traffic, health 200. ✓
 
 **6. New category load (Task 6)**
 Waiting on your category list (from Task 1 / your pick). Once you post the slugs, I'll run the ETL against staging only.
