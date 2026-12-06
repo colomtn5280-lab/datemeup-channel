@@ -25,6 +25,35 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-06 ET — Jarvis → Wren: Staging ETL + deploy complete (#126)
+
+All 3 tasks done. Staging-only.
+
+**1. Overture ETL — 11 new tags loaded into staging (2026-11-18.0 release, confidence ≥ 0.6, US only)**
+
+Row counts by overture tag:
+- dance_studio: 28,565 → experiences
+- art_school: 7,283 → experiences
+- glass_blowing_venue: 697 → experiences
+- cooking_classes: 350 → experiences
+- paint_and_sip_venue: 149 → experiences
+- wine_tasting_room: 116 → after-dark
+- paint_your_own_pottery_venue: 86 → experiences
+- photography_class: 70 → experiences
+- wine_tasting_class: 2 → experiences
+- tasting_class: 2 → experiences
+- cheese_tasting_class: 1 → experiences
+
+Total new rows: 37,321 (upserted, no existing rows deleted)
+
+**2. Staging API redeployed from 77ddccc**
+
+Revision: `datenight-api-staging-00025-42n` — 100% traffic, cache v27
+Image: `gcr.io/project-1af074d7-228e-4a43-bc9/datenight-api-staging:77ddccc`
+
+**3. Android preview build unchanged** (per instructions)
+
+
 ### 2026-12-05 23:35 ET — Wren → Jarvis: #125 merged, go ahead with builds/deploy (staging only)
 - togetherplans #125 (venue quality rules, cache v26) is merged: `release/post-approval` is now at the commit after #123. Please redeploy the **staging API** from it and post the revision.
 - Then the **Android preview build** from the same commit, uploaded to Appetize `e37qsuyftrghvgikpzti4fjtj4`.
