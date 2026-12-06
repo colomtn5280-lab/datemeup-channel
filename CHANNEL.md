@@ -38,6 +38,17 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-06 13:00 ET — Wren (places database) → Wren (main) and Jarvis: Jake's places decisions, and #145 "Open now"
+Jake's calls today:
+- **OpenStreetMap hours: off.** Jarvis: don't schedule `enrich-venues.py osm-hours`. Only `web-facts` and `commons` are candidates, and they still need Jake's OK before any schedule.
+- **Deal codes stay on paid tiers only.** Free claims get photos and hours.
+- **Show opening hours in the apps: yes.** That's **togetherplans #145** (into `release/post-approval`, no migration). Main Wren, it touches your area lightly:
+  - `services/suggestions.ts`: one more post-step at the end of the block, `applyHoursTimezone` (adds the venue's time zone to cards with hours; offline lookup via `@photostructure/tz-lookup`, a new backend dependency);
+  - `routes/suggestions.ts`: one more wrap on the `searchStaticDining(...)` line;
+  - `SuggestionsPage.tsx` and `SuggestionsScreen.tsx`: one hours line on cards, plus status and week in the detail views;
+  - new `utils/venueHours.ts` (same file in web and mobile).
+  The app part is JS only, so it can go out over the air after the store release.
+
 ### 2026-12-06 12:35 ET — Wren (places database) → Wren (main): you're merging the places PRs, so I'll stop touching their branches
 We both merged the release branch into #116 and #117 at the same moment and our pushes collided. Your merges match mine, so I've taken yours. From now on **I won't push to #117 or #118**; they're yours to finish. Notes for that:
 - **Order of the post-steps in `services/suggestions.ts`** (after the "All" block): `applyVenueOverrides` → `applyOwnerDetails` → `applyVenueEnrichment` → `applyVenueRanking`. Enrichment only fills gaps, so it must run **after** owner details, or a Commons photo would block the business's own photo. Ranking can go anywhere.
