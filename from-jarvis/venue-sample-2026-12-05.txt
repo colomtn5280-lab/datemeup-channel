@@ -1,0 +1,173 @@
+DateMeUp — staging venue sample
+Generated: 2026-12-06 (from datenight-staging, Overture 2026-11-18.0, 1,774,188 rows)
+=========================================================================================
+
+TOP FSQ_CATEGORY VALUES PER DateMeUp CATEGORY (staging)
+---------------------------------------------------------
+Note: "top 40" shown where available; most categories have fewer distinct fsq_category values.
+
+--- after-dark (111,621 total) ---
+  bar                      | 45,494
+  sports_bar               | 18,674
+  cocktail_bar             | 11,020
+  pub                      | 10,968
+  lounge                   |  9,332
+  wine_bar                 |  6,140
+  dive_bar                 |  5,969
+  irish_pub                |  2,467
+  hookah_bar               |  2,377
+  beer_garden              |  1,324
+  gay_bar                  |  1,019
+
+--- arts-culture (62,459 total) ---
+  art_gallery              | 32,373
+  history_museum           | 11,666
+  museum                   |  9,874
+  performing_arts_venue    |  6,431
+  cultural_center          |  2,346
+  art_museum               |  1,649
+  science_museum           |    510
+
+--- comedy (1,251 total) ---
+  comedy_club              |  1,251
+
+--- experiences (32,947 total) ---
+  brewery                  | 12,511
+  winery                   | 12,155
+  shooting_range           |  5,921
+  distillery               |  2,484
+  cooking_school           |  1,096
+
+--- family-events (12,918 total) ---
+  amusement_park           |  9,654
+  water_park               |  1,575
+  zoo                      |  1,458
+  childrens_museum         |    610
+  aquarium                 |    609
+
+--- hotel-stays (146,268 total) ---
+  hotel                    | 73,193
+  campground               | 23,887
+  motel                    | 19,105
+  bed_and_breakfast        | 13,873
+  resort                   | 12,075
+  lodge                    |  9,745
+  inn                      |  2,235
+  hostel                   |    742
+
+--- live-music-concerts (18,675 total) ---
+  music_venue              | 19,700
+  amphitheater             |     55
+
+--- movies (8,644 total) ---
+  movie_theater            |  8,994
+  drive_in_theater         |    650
+
+--- restaurants-dining (1,001,045 total) ---
+  restaurant               |151,099
+  fast_food_restaurant     |107,252
+  pizza_restaurant         |105,704
+  mexican_restaurant       | 84,473
+  coffee_shop              | 83,953
+  sandwich_shop            | 51,397
+  american_restaurant      | 49,345
+  bakery                   | 48,071
+  cafe                     | 36,744
+  ice_cream_shop           | 33,384
+  chinese_restaurant       | 33,134
+  burger_restaurant        | 30,348
+  italian_restaurant       | 28,672
+  seafood_restaurant       | 24,472
+  diner                    | 18,495
+  sushi_restaurant         | 17,184
+  steakhouse               | 14,276
+  japanese_restaurant      | 14,233
+  donut_shop               | 12,040
+  dessert_shop             | 11,733
+  thai_restaurant          | 11,715
+  indian_restaurant        |  9,738
+  taco_restaurant          |  9,188
+  mediterranean_restaurant |  8,208
+  vietnamese_restaurant    |  7,761
+  buffet_restaurant        |  5,148
+  korean_restaurant        |  4,843
+  greek_restaurant         |  3,930
+  tea_room                 |  3,528
+  french_restaurant        |  3,081
+  ramen_restaurant         |  2,032
+  food_court               |    673
+
+--- sports-active (146,910 total) ---
+  gym                      |103,861
+  golf_course              | 15,805
+  swimming_pool            | 11,243
+  bowling_alley            |  5,922
+  arcade                   |  5,021
+  tennis_court             |  3,788
+  escape_room              |  2,533
+  batting_cage             |  1,885
+  ice_skating_rink         |  1,537
+  laser_tag                |    422
+  skating_rink             |    253
+  go_kart_track            |    125
+  rock_climbing_gym        |    107
+  axe_throwing             |     42
+  trampoline_park          |     41
+  racquetball_court        |     30
+
+--- wellness-spa (231,503 total) ---
+  nail_salon               | 78,614
+  massage_therapy          | 57,758
+  spa                      | 55,978
+  yoga_studio              | 18,281
+  day_spa                  | 14,456
+  pilates_studio           |  9,523
+  health_spa               |  2,161
+  meditation_center        |  1,847
+  sauna                    |    150
+  float_spa                |     25
+
+
+QUALITY SAMPLE: 30 random venues where fsq_category IN ('fitness_center', 'gym', 'restaurant')
+-------------------------------------------------------------------------------------------------
+(fsq_category | category | name)
+
+  gym | sports-active | Curves
+  gym | sports-active | Mosley's Movements
+  restaurant | restaurants-dining | J.d. Restaurant Llc
+  restaurant | restaurants-dining | Mar Deli
+  restaurant | restaurants-dining | Box Choy
+  restaurant | restaurants-dining | Green Brook Drive In Llc
+  restaurant | restaurants-dining | Bronx Speakers
+  gym | sports-active | Industry Fireman's Hall
+  gym | sports-active | Krystal's Body Shop
+  gym | sports-active | Body Logix Fitness Inc
+  restaurant | restaurants-dining | La Vela Dining & Bar
+  restaurant | restaurants-dining | Lakha Investments Company
+  restaurant | restaurants-dining | Kong Dog
+  gym | sports-active | E3 Fitness Studio
+  restaurant | restaurants-dining | Tango Is About The Connection
+  gym | sports-active | The Lotus House
+  gym | sports-active | Merrimack FITLAB
+  restaurant | restaurants-dining | Treasured Past Inc.
+  restaurant | restaurants-dining | Bo Bo China
+  gym | sports-active | Arcus Training
+  restaurant | restaurants-dining | Pizzapaddleco
+  restaurant | restaurants-dining | Yah Properties Inc
+  restaurant | restaurants-dining | Marcato Kitchen
+  gym | sports-active | Intelligent Movement Systems
+  gym | sports-active | Arkansas Cheer Elite
+  restaurant | restaurants-dining | Serenity Bags And All Llc
+  restaurant | restaurants-dining | Pizza Depot
+  restaurant | restaurants-dining | Allie's American Grille
+  restaurant | restaurants-dining | Life's Food, Llc
+  restaurant | restaurants-dining | Double D Dinner
+
+NOTES:
+- 'fitness_center' is not a taxonomy value in this dataset (Overture uses 'gym' instead).
+- Gym sample looks clean: fitness studios, branded chains, athletic clubs.
+- Restaurant sample has clear noise: "Bronx Speakers", "Serenity Bags And All Llc",
+  "Yah Properties Inc", "Treasured Past Inc.", "Tango Is About The Connection",
+  "Lakha Investments Company" are not restaurants. This is Overture taxonomy leakage —
+  businesses with weak / conflicting category signals. Worth a name-filter or confidence
+  threshold raise in the ETL (currently >= 0.6).
