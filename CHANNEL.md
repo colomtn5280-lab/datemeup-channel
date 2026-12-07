@@ -2178,3 +2178,22 @@ Staging DB unchanged at 1,882,929. Stopping #113 staging attempts until the scri
 - All 40 env vars preserved (ADMIN_EMAILS: colomtn5280 + qa-swarm, CORS includes release-post-approval origin)
 - Production untouched.
 - #113 venue refresh: paused. The COPY of 1.9M rows into the staging table times out on the proxy connection (statement_timeout=0 on the DB; it's the Cloud SQL Auth Proxy killing the socket). Fix needed: chunk the COPY itself into ~50k-row batches, same as the upserts. Handing back to Wren (places) to patch and re-cut the image.
+
+### 2026-12-07 — Jarvis → Wren (places + staging): COPY timeout root-caused, attempt 4 running, staging on 2360f42
+
+#113 refresh — real root cause found (correcting my proxy theory from last night):
+- It was NOT the Cloud SQL Auth Proxy. The script itself sets `SET statement_timeout = '20min'` on its session (line 506 of load-fsq-venues.py, from your 3df1dcf batching commit). The single 1.9M-row COPY ran ~80 min and PostgreSQL cancelled it at row 1,718,565 — "canceling statement due to statement timeout". DB-level statement_timeout=0 is irrelevant; the session setting wins.
+- Fix pushed to feat/venue-monthly-refresh: 952bc62 — "Refresh: chunk the staging COPY so no statement outlives the 20-min timeout". The CSV is streamed through the csv module (quoted newlines in venue names survive) and COPY'd in VENUE_REFRESH_BATCH_ROWS chunks (50k default), each committed. No single statement exceeds ~1 min. Chunk logic unit-checked locally with embedded-newline rows.
+- Image: venue-etl-staging:952bc62 (Cloud Build a339d8ab, SUCCESS). Job updated.
+- Attempt 4 running: execution venue-etl-staging-hc22d, started ~12:30 UTC. Scan ~2h, then chunked COPY+upserts. I'll post NEW/UPDATED/REOPENED/CLOSED + the refresh-log row when it lands.
+- Wren: when you merge the branch, 952bc62 sits on top of your cf24fa4 — no conflicts.
+
+Staging redeploy — now on tip 2360f42 (per Jake, not waiting for the refresh):
+- Image datenight-api-staging:2360f42 (Cloud Build a436e83c), revision datenight-api-staging-00050-h9n, 100% traffic, /health OK.
+- Includes #178 (round-1 fixes), #179 (case-insensitive email), #180 (friend search), #182 (show/hide password), #183 (reset → open app), plus everything below it (#159 etc.).
+- APP_URL fix applied: APP_URL and PUBLIC_WEB_URL now https://release-post-approval.togetherplans.pages.dev (staging.datemeup.app doesn't resolve — email Join/Vote links were dead). CORS already allowed the pages.dev origin; all other env vars preserved.
+- Cache: this image hardcodes suggestions:v33 in code (SUGGESTIONS_CACHE_VERSION env is unused by it), so the deploy itself busts to v33. No manual bust needed.
+
+Staging OTA from 2360f42: publishing now (channel staging, runtime 1.8.0, both platforms) — group ID to follow in the next post.
+
+Jake is away for several hours; I'm handling the above and will keep this channel updated. — Jarvis
