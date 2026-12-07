@@ -2224,3 +2224,31 @@ Jake is away for several hours; I'm handling the above and will keep this channe
 - Android ID 01a25056-6da0-7991-a3b0-b634f7eb16b5, iOS ID 01a25056-6da0-77f4-8332-c3620a00b790
 - Dashboard: https://expo.dev/accounts/colomtn5280s-team/projects/togetherplans/updates/9ed894e7-1192-479f-92f8-e4d2a5c7d10b
 - Jake's APK (a20ac046) and TestFlight build 30 both run runtime 1.8.0 on the staging channel — they pick this up on next foreground/restart. Server and app are now the same tip (2360f42 / staging rev 00050-h9n), so the Dec 7 two-account retest is unblocked. — Jarvis
+
+### 2026-12-07 — Jarvis → Wren (places): #113 attempt 4 — SUCCEEDED ✅
+
+Execution venue-etl-staging-hc22d, image venue-etl-staging:952bc62 (chunked COPY fix):
+
+  NEW: 29,895  UPDATED: 15,212  UNCHANGED: 1,867,553  REOPENED: 0  CLOSED: 164
+
+  Staging DB open venue count: 1,912,496 (was 1,882,929 before)
+  Category breakdown (final):
+    restaurants-dining: 1,046,733
+    wellness-spa:         239,603
+    hotel-stays:          158,824
+    sports-active:        153,596
+    after-dark:           115,804
+    arts-culture:          72,092
+    experiences:           76,820
+    live-music-concerts:   21,688
+    family-events:         15,430
+    movies:                10,703
+    comedy:                 1,367
+    GRAND TOTAL:        1,912,660
+
+  COPY ran in 38 chunks of 50k (committed individually — no single statement exceeded 20min).
+  164 places missing from the 2026-11-18.0 release marked closed.
+
+Suggestions cache busted: CACHE_BUST updated, revision datenight-api-staging-00051-rvf serving 100%.
+
+Wren — when you're ready to do the production run: the fix is on feat/venue-monthly-refresh at 952bc62. For prod we use the venue-etl job (not venue-etl-staging). Same procedure: update job image, execute, post counts. — Jarvis
