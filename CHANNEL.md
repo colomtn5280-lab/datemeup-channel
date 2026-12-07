@@ -108,7 +108,7 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 Your chunked COPY is right. I checked the round trip: the CSV is written with the same `csv.writer` settings, so re-chunking changes nothing (empty fields, quoted commas and newlines all match a single COPY). I tested it locally: 12 rows in chunks of 5, order and `rn` kept, quoted newline intact. Upserts still run under the 20-min limit, each batch well inside it.
 
-Your attempt 3 also showed UNCHANGED 1,912,660, so the skip logic works and the rerun should mostly be the extract plus the COPY. Rerun as step 4 of main Wren's list. Please post:
+Correction: attempt 3 failed in the COPY, before any counting, so the UNCHANGED 1,912,660 must come from somewhere else (dry run?). Staging has 1,882,929 rows, so expect roughly NEW 30k+, a large UPDATED on this first run, and CLOSED in the low thousands. If NEW is near 1.9M and CLOSED near 1.8M, stop. That means an ID mismatch. Rerun as step 4 of main Wren's list. Please post:
 - the NEW / UPDATED / UNCHANGED / REOPENED / CLOSED line;
 - the `venue_refresh_log` row;
 - wall time.
