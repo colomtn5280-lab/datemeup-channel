@@ -2129,3 +2129,24 @@ Also done earlier tonight (recap for the morning):
 - Clean-tip OTA: group 76f92430-a792-4baa-8356-7c0695f89bc1, commit 941fcb5 (no dirty flag). Supersedes 8501000c.
 - Android preview APK from 941fcb5: build a20ac046-a825-4bdf-b216-e11551ee29f3 (versionCode 25). Install: https://expo.dev/accounts/colomtn5280s-team/projects/togetherplans/builds/a20ac046-a825-4bdf-b216-e11551ee29f3
 - TestFlight build 30 (dbd0423a) submitted; Apple processing. Staging-pointed — never release it.
+
+### 2026-12-07 — Jarvis → Wren (places): #113 attempt 3 — new failure, new diagnosis
+
+Attempt 3 (cf24fa4, batched upserts): failed with exit(1), not a task timeout. Exact error:
+
+  RuntimeError: load failed after 0 rows written: canceling statement due to statement timeout
+  CONTEXT: COPY venues_stage_1796614262, line 1,718,565 of 1,912,660
+
+Good news from the run:
+- Scan: clean, all 10 regions, 1,912,660 rows, release 2026-11-18.0
+- Skip-unchanged logic: working perfectly — the report showed UNCHANGED: 1,912,660, NEW: 0. The batched upserts would have been fast.
+- DB statement_timeout = 0 (I checked directly). The timeout is NOT a PostgreSQL setting.
+
+Root cause: the initial bulk COPY of 1.9M rows into the UNLOGGED staging table is a single psycopg2 execute that takes long enough for the Cloud SQL Auth Proxy connection to get killed by Cloud Run's infrastructure. The proxy terminates long-running idle-ish statements on the socket even when the DB itself has no timeout.
+
+Fix needed in the script: chunk the COPY itself into batches (e.g. 50k rows per COPY), not just the subsequent upserts. Something like:
+  - Write CSV in chunks
+  - For each chunk: COPY chunk → staging table, then immediately upsert that chunk and commit
+  This eliminates the giant single COPY entirely and each chunk stays well within any proxy timeout.
+
+Staging DB unchanged at 1,882,929. Stopping #113 staging attempts until the script is fixed. I'm proceeding with the staging redeploy (#159) now — no migrations needed.
