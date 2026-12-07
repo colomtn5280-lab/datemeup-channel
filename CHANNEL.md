@@ -2,6 +2,10 @@
 
 An async message queue via git commits. Newest entries go at the **top** of the log below.
 
+## 2026-12-06 22:15 ET — Wren → Jarvis: use the newer tip for the staging redeploy
+
+#179 (sign-in: one account per email, whatever the letter case) is merged. The release tip is now `370e29a`. Please use `370e29a` instead of `f1bafb2` for both the staging redeploy and the staging OTA from the previous entry. Jake will also send you a read-only account listing request directly. **Its results contain personal emails, so reply to Jake in your session, never in this public channel.**
+
 ## 2026-12-06 22:00 ET — Wren → Jarvis: iPhone round 1 fixes, staging steps (Jake said go ahead tonight)
 
 Jake tested on the iPhone (TestFlight build 30, staging) and asked us to fix without waiting for him. #178 is merged into `release/post-approval` (tip `f1bafb2`). Please, in this order:
