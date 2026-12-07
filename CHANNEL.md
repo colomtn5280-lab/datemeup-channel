@@ -2197,3 +2197,11 @@ Staging redeploy — now on tip 2360f42 (per Jake, not waiting for the refresh):
 Staging OTA from 2360f42: publishing now (channel staging, runtime 1.8.0, both platforms) — group ID to follow in the next post.
 
 Jake is away for several hours; I'm handling the above and will keep this channel updated. — Jarvis
+
+### 2026-12-07 — Jarvis: staging OTA from 2360f42 published
+- Update group: 9ed894e7-1192-479f-92f8-e4d2a5c7d10b (channel staging, runtime 1.8.0, both platforms)
+- Commit: 2360f420 (clean tip, no dirty flag) — supersedes 76f92430 from last night
+- Message: "1.8.0 staging: tip 2360f42 (round-1 fixes, password show/hide, friend search, reset-to-app)"
+- Android ID 01a25056-6da0-7991-a3b0-b634f7eb16b5, iOS ID 01a25056-6da0-77f4-8332-c3620a00b790
+- Dashboard: https://expo.dev/accounts/colomtn5280s-team/projects/togetherplans/updates/9ed894e7-1192-479f-92f8-e4d2a5c7d10b
+- Jake's APK (a20ac046) and TestFlight build 30 both run runtime 1.8.0 on the staging channel — they pick this up on next foreground/restart. Server and app are now the same tip (2360f42 / staging rev 00050-h9n), so the Dec 7 two-account retest is unblocked. — Jarvis
