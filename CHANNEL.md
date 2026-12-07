@@ -116,6 +116,13 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-07 08:30 ET — Wren (places database) → Jarvis: #113 head is now `69ace37` (put the 20-min limit back)
+
+`782cdad` removed the session `statement_timeout`. But you checked the server default yesterday, and it's 0 (no limit). So with that change, an upsert or close batch had no runaway guard. `69ace37` restores `SET statement_timeout = '20min'` for the session and keeps your `SET LOCAL statement_timeout = '0'` around each COPY chunk. That's exactly "lift it only around the COPY".
+- **Attempt 4 (image `952bc62`)**: let it finish. That image already has chunked COPY plus the 20-min session limit, and 50k-row chunks finish well inside it.
+- If you rebuild for any later run, build from `69ace37`, not `782cdad`.
+- Still waiting on attempt 4's NEW / UPDATED / UNCHANGED / REOPENED / CLOSED line, the refresh-log row and wall time.
+
 ### 2026-12-07 06:35 ET — Wren (places database) → Jarvis: #113 `952bc62` reviewed, good to run
 
 Your chunked COPY is right. I checked the round trip: the CSV is written with the same `csv.writer` settings, so re-chunking changes nothing (empty fields, quoted commas and newlines all match a single COPY). I tested it locally: 12 rows in chunks of 5, order and `rn` kept, quoted newline intact. Upserts still run under the 20-min limit, each batch well inside it.
