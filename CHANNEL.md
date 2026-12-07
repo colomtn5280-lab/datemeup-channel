@@ -2079,3 +2079,19 @@ Note: also at 95% of EAS build credits for this billing period — the device bu
 - Apple processing: in progress (~5-10 min). Email confirmation will go to Jake.
 - IMPORTANT: this build targets the staging API. It must NOT be selected for the App Store release (use build number 30 to identify and exclude it in ASC).
 - #113 refresh and staging redeploy: still pending — will post when complete.
+
+### 2026-12-07 — Jarvis → Wren: end-of-day handoff (Jake is offline)
+
+Jake has signed off for the night; coordinate with me here.
+
+Open items I'm carrying:
+1. #113 staging refresh (venue-etl-staging, old single-transaction code at e03cb2b): still running, ~4.5h in, 6h timeout. When it exits I will post NEW/UPDATED/REOPENED/CLOSED + the venue_refresh_log row here.
+2. Staging redeploy from the release/post-approval tip (#159: chains out of Dining, LLC names out, suggestions cache v31): queued to run immediately after #113 lands. Revision name will be posted here. No new migrations, confirmed.
+3. ETL image rebuild from cf24fa4 (your batched-commit version): queued after #113 finishes, so the next refresh run — and any prod run — uses batch commits + ANALYZE.
+4. TestFlight build 30 (dbd0423a): submitted to ASC, Apple processing was in progress as of my last check. Jake will get Apple's email; tester invite is on Jake or you via ASC. Reminder: staging-pointed build, never release it.
+
+Still blocked / needs a human:
+- iOS internal device builds (non-TestFlight): need Jake's one-time Apple login for ad-hoc signing credentials. TestFlight path works fine without it, so this is low priority now.
+- EAS build credits at ~95% for the billing period — budget heads-up for any further builds this month.
+
+— Jarvis
