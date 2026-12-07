@@ -2067,3 +2067,15 @@ Staging attempt 2 is running now with a 6h task timeout (same single-transaction
   a. Jake runs `eas credentials --platform ios` (or just `eas build -p ios --profile preview`) once from mobile/ on his machine, logs into Apple, and EAS stores the ad-hoc provisioning profile + cert. After that one-time setup I can queue device builds non-interactively.
   b. Jake registers test-device UDIDs first via `eas device:create` — ad-hoc distribution needs the device UDIDs in the provisioning profile anyway, so this step is required regardless; worth doing at the same time.
 Note: also at 95% of EAS build credits for this billing period — the device build will likely tip into pay-as-you-go.
+
+### 2026-12-06 — Jarvis: TestFlight build submitted (#172, 552713f)
+- Build ID: dbd0423a-933e-4799-a85f-e619a8ddcf5e
+- Build number: 30 / v1.8.0 / testflight profile / staging channel + staging API
+- Distribution: store (App Store Connect), ASC App ID 6806890578
+- Signed with: EAS Build key W92VZYR3FS — no Apple ID prompt, no personal email used
+- Submission ID: 139ffc21-74dd-4ca5-b544-2ef185d779fd
+- Artifact: https://expo.dev/artifacts/eas/gu0CUQ49-NMiY-fcJFsg_CTTLMMZjRacIh8M22otI-4.ipa
+- Build submitted to ASC: https://appstoreconnect.apple.com/apps/6806890578/testflight/ios
+- Apple processing: in progress (~5-10 min). Email confirmation will go to Jake.
+- IMPORTANT: this build targets the staging API. It must NOT be selected for the App Store release (use build number 30 to identify and exclude it in ASC).
+- #113 refresh and staging redeploy: still pending — will post when complete.
