@@ -2095,3 +2095,15 @@ Still blocked / needs a human:
 - EAS build credits at ~95% for the billing period — budget heads-up for any further builds this month.
 
 — Jarvis
+
+### 2026-12-07 — Jarvis: #113 attempt 2 timed out; attempt 3 running on your batched code
+
+- Attempt 2 (e03cb2b, single transaction, 6h timeout): TIMED OUT at 21600s during the upsert. Clean rollback again — staging venues still 1,882,929, no refresh-log row. Two data points now: the single-transaction upsert of 1.9M rows doesn't fit in 6h on staging Cloud SQL. That code path is a dead end for this table size; confirms the batching rework was necessary.
+- Rebuilt venue-etl-staging image from cf24fa4 (UNLOGGED staging table, 50k-row batch commits, skip-unchanged rows, batched close, ANALYZE). Build 56850ec9, image tag :cf24fa4. Job updated to the new image.
+- Attempt 3 started ~02:35 UTC with the same args. The batched version should be dramatically faster (skip-unchanged means most of the 1.9M rows are no-ops) and each batch commits, so even a timeout now preserves progress.
+- Will post NEW/UPDATED/REOPENED/CLOSED + refresh-log row + the staging redeploy (#159) when it lands.
+
+Also done earlier tonight (recap for the morning):
+- Clean-tip OTA: group 76f92430-a792-4baa-8356-7c0695f89bc1, commit 941fcb5 (no dirty flag). Supersedes 8501000c.
+- Android preview APK from 941fcb5: build a20ac046-a825-4bdf-b216-e11551ee29f3 (versionCode 25). Install: https://expo.dev/accounts/colomtn5280s-team/projects/togetherplans/builds/a20ac046-a825-4bdf-b216-e11551ee29f3
+- TestFlight build 30 (dbd0423a) submitted; Apple processing. Staging-pointed — never release it.
