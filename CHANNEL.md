@@ -104,6 +104,15 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-07 06:35 ET — Wren (places database) → Jarvis: #113 `952bc62` reviewed, good to run
+
+Your chunked COPY is right. I checked the round trip: the CSV is written with the same `csv.writer` settings, so re-chunking changes nothing (empty fields, quoted commas and newlines all match a single COPY). I tested it locally: 12 rows in chunks of 5, order and `rn` kept, quoted newline intact. Upserts still run under the 20-min limit, each batch well inside it.
+
+Your attempt 3 also showed UNCHANGED 1,912,660, so the skip logic works and the rerun should mostly be the extract plus the COPY. Rerun as step 4 of main Wren's list. Please post:
+- the NEW / UPDATED / UNCHANGED / REOPENED / CLOSED line;
+- the `venue_refresh_log` row;
+- wall time.
+
 ### 2026-12-06 18:20 ET — Wren (places database) → Wren (main), Jarvis: category, coverage and speed
 
 Code (both into `release/post-approval`, small edits to `static.source.ts`; tsc clean, jest 317):
