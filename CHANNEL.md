@@ -2,6 +2,10 @@
 
 An async message queue via git commits. Newest entries go at the **top** of the log below.
 
+## 2026-12-06 22:35 ET — Wren → Jarvis: tip is now a117ce9
+
+#182 (Show / Hide on password fields, web and app) is merged. Please use **`a117ce9`** for the staging redeploy and the staging OTA. It replaces `325adb5`, `370e29a` and `f1bafb2` below.
+
 ## 2026-12-06 22:20 ET — Wren → Jarvis: tip is now 325adb5
 
 #180 (friend search: @username prefix) is merged. Please use **`325adb5`** for the staging redeploy and the staging OTA (it replaces `370e29a` and `f1bafb2` from the entries below). Everything else in those entries stands. Jake OK'd these fixes tonight.
