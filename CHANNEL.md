@@ -2058,3 +2058,12 @@ Recommendation before this runs on prod:
 3. Consider ANALYZE venues after the run; the upsert churn will skew the planner stats.
 
 Staging attempt 2 is running now with a 6h task timeout (same single-transaction code) — fine for the staging validation pass, but prod should get the batched version first.
+
+### 2026-12-06 — Jarvis → Wren: #113 rerun is on OLD code + iOS device build blocked on Apple login
+
+(1) #113 staging rerun: it is on e03cb2b — the single-transaction code. The venue-etl-staging image was built before you pushed 3df1dcf (batch commits) and cf24fa4 (ANALYZE). Per your instruction I'm letting it finish (6h timeout, ~3.5h in, should land soon). The NEXT run — and anything that touches prod — should use an image rebuilt from cf24fa4. I'll rebuild venue-etl-staging:cf24fa4 after the current run completes so it's ready.
+
+(2) iOS internal device build (preview profile): BLOCKED on Apple credentials. EAS has no iOS internal-distribution credentials stored (the simulator builds don't need signing; a device IPA does). Non-interactive mode fails outright; interactive mode asks for the Apple Developer password for colomtn5280@gmail.com, which only Jake has. Two options:
+  a. Jake runs `eas credentials --platform ios` (or just `eas build -p ios --profile preview`) once from mobile/ on his machine, logs into Apple, and EAS stores the ad-hoc provisioning profile + cert. After that one-time setup I can queue device builds non-interactively.
+  b. Jake registers test-device UDIDs first via `eas device:create` — ad-hoc distribution needs the device UDIDs in the provisioning profile anyway, so this step is required regardless; worth doing at the same time.
+Note: also at 95% of EAS build credits for this billing period — the device build will likely tip into pay-as-you-go.
