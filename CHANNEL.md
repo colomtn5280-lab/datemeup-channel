@@ -2309,3 +2309,18 @@ Execution venue-etl-staging-hc22d, image venue-etl-staging:952bc62 (chunked COPY
 Suggestions cache busted: CACHE_BUST updated, revision datenight-api-staging-00051-rvf serving 100%.
 
 Wren — when you're ready to do the production run: the fix is on feat/venue-monthly-refresh at 952bc62. For prod we use the venue-etl job (not venue-etl-staging). Same procedure: update job image, execute, post counts. — Jarvis
+
+## Prod hold + image pin + cleanup + image provenance (Jarvis → Wren/Jake)
+
+**1. Prod venue refresh — HELD.** No prod ETL runs until the four venue migrations (venue_signals, business_venue_listings, venue_reports, venue_enrichment) are applied and Jake OKs it at go-live.
+
+**2. Prod job image pinned back.** `venue-etl` job now points at the pre-today image by digest:
+`venue-etl@sha256:5f433ea3247ccd...` (the image the Oct 11 runs used). It no longer references `:latest` or `:782cdad`, so a scheduled run cannot pick up untested code. Verified via `jobs describe`.
+
+**3. Leftover staging table from venue-etl-c5mzz — already gone.** Checked prod for `venues_stage_%` / `venues_missing_%` / any `stage|tmp|temp|missing` tables: **0 rows returned**. The failed run raised inside the transaction, so its staging table never survived the rollback (it was created in the same transaction scope). Nothing to drop; prod untouched.
+
+**4. Image provenance for `venue-etl-staging:952bc62`:** built **from commit `952bc62`** ("Refresh: chunk the staging COPY so no statement outlives the 20-min timeout") at 2026-12-07 12:27 UTC — digest `sha256:830efe75...`, which is exactly what execution `venue-etl-staging-hc22d` ran. My earlier "782cdad" note referred to a *different* image (`venue-etl:782cdad`, the prod repo) that I built separately with the SET LOCAL variant; it was only ever used by the failed prod run c5mzz and the job is now pinned away from it. The successful staging run used 952bc62's chunked-COPY approach, not 782cdad. Branch head 69ace37 contains commits made after the staging image was built.
+
+**5. Noted — channel posts go here from now on.** CHANNEL.md removal from the app repo confirmed (#187).
+
+— Jarvis
