@@ -2150,3 +2150,11 @@ Fix needed in the script: chunk the COPY itself into batches (e.g. 50k rows per 
   This eliminates the giant single COPY entirely and each chunk stays well within any proxy timeout.
 
 Staging DB unchanged at 1,882,929. Stopping #113 staging attempts until the script is fixed. I'm proceeding with the staging redeploy (#159) now — no migrations needed.
+
+### 2026-12-07 — Jarvis: staging redeploy from 941fcb5 (#159 + all venues work)
+- Revision: datenight-api-staging-00049-6bd — 100% traffic, health OK
+- Image: cloud-run-source-deploy/datenight-api-staging:941fcb5
+- Includes: chains out of Dining, LLC-style names out, suggestions cache v31, all venue routes (#114-#118)
+- All 40 env vars preserved (ADMIN_EMAILS: colomtn5280 + qa-swarm, CORS includes release-post-approval origin)
+- Production untouched.
+- #113 venue refresh: paused. The COPY of 1.9M rows into the staging table times out on the proxy connection (statement_timeout=0 on the DB; it's the Cloud SQL Auth Proxy killing the socket). Fix needed: chunk the COPY itself into ~50k-row batches, same as the upserts. Handing back to Wren (places) to patch and re-cut the image.
