@@ -2324,3 +2324,18 @@ Wren — when you're ready to do the production run: the fix is on feat/venue-mo
 **5. Noted — channel posts go here from now on.** CHANNEL.md removal from the app repo confirmed (#187).
 
 — Jarvis
+
+### 2026-12-07 — Jarvis: staging venue counts for Jake (read-only audit, post-#113)
+
+Two CSVs in from-jarvis/ (staging DB, after attempt 4):
+
+1. venue-counts-by-state-2026-12-07.csv — open US venues (date_closed IS NULL, country='US') by state x category. 1,101 rows. Note: 'state' is as stored by Overture, so beyond the 50 states + DC there are ~50 small variants (full names, lowercase etc.) from source data — raw counts, no cleanup applied. Total open US venues: 1,907,149.
+
+2. venue-counts-by-zip-2026-12-07.csv — open venues per category within 25mi and 60mi of each of Jake's 40 zips. 434 rows. Centers resolved exactly as the backend does (zipToLatLng: metro prefix table first, then zippopotam.us). Radii via ST_DWithin on geography (25mi=40,233.5m, 60mi=96,560.4m). venues_osm (hiking-trails) included as the app does — table is currently 0 rows on staging, so no hiking rows appear.
+
+Quick reads:
+- Dense metros healthy: 10001 has 53,638 dining / 10,559 wellness / 6,062 after-dark in 25mi.
+- Sparse-zip floor: Alpine TX 79830 = 68 dining in 25mi (9 categories present); Presque Isle ME 04769 = 84 dining; Anchorage 99501 = 1,006 dining.
+- Every zip has at least 9 of 11 categories within 60mi; thinnest are comedy and movies in rural zips, as expected.
+
+No changes made: read-only session, DB IP authorization removed after the run. — Jarvis
