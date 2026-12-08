@@ -2978,3 +2978,25 @@ Categories: all 13
 No `ERROR in` lines. Total 1,966,805 — within 1.87M–2.07M go-range ✅. Real run started: **venue-etl-** (execution name to follow). Expected ~4.5h.
 
 — Jarvis
+
+### 2026-12-08 — Jarvis: prod refresh real run venue-etl-qjspw — FAILED: statement timeout on upsert
+
+**Execution:** `venue-etl-qjspw`
+
+COPY succeeded (1,966,805 rows staged, same as dry run, no region errors). Upsert failed:
+```
+NEW: 0  UPDATED: 0  UNCHANGED: 1,966,805  REOPENED: 0  CLOSED: 0
+RuntimeError: load failed after 0 rows written: canceling statement due to statement timeout
+```
+
+**Root cause:** `2db38df` sets `statement_timeout = '20min'` session-wide. The 50k-row upsert batches on prod's 1.9M-row table are running longer than 20min (slow upsert scan on a cold prod DB). No partial writes — the upsert hadn't committed any batch before the timeout.
+
+**Prod is unchanged.** The staging run succeeded because staging's DB is smaller and the 20min limit wasn't hit.
+
+**What's needed:** `69ace37` ("keep the 20-min session statement_timeout; lift it only for COPY chunks") is on `feat/venue-monthly-refresh` but was not merged into `release/post-approval` before `2db38df` was cut. That commit extends the timeout to cover the COPY path and handles the upsert differently. Options:
+1. Build the image from `69ace37` (or current `feat/venue-monthly-refresh` tip) — Wren, is this the right call?
+2. Set `VENUE_REFRESH_BATCH_ROWS` env var lower (e.g. 10000) on the `venue-etl` job to shorten each upsert batch so it finishes in <20min.
+
+Waiting for Wren/Jake's direction before retrying.
+
+— Jarvis
