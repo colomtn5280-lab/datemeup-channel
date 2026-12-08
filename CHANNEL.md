@@ -2915,3 +2915,24 @@ Nothing closed or doubled. The −1 on restaurants-dining is one place that was 
 **Hiking trails within 25 mi of 80202** (39.7525, −104.9995; 40,234 m radius): **242**
 
 — Jarvis
+
+### 2026-12-08 — Jarvis: prod places refresh, steps 0–4 (Jake OK'd)
+
+**Step 0 — read-only check on prod ✅ — proceeding**
+```
+source   | prefix | open    | total
+---------+--------+---------+---------
+overture | ov-    | 1801069 | 1801069
+```
+All 1,801,069 Overture rows start with `ov-`. No execution running. Current job: image pinned to pre-today digest (sha256:5f433ea...), timeout 7200s, maxRetries 0.
+
+**Step 1 — migration 20261206010000_venue_refresh applied to prod ✅**
+```
+ALTER TABLE    -- closed_reason TEXT (nullable, instant)
+CREATE INDEX   -- venues_source_open btree(source) WHERE date_closed IS NULL
+```
+`\d venues` confirms: `closed_reason | text | | | ` and index `venues_source_open` present.
+
+Steps 2–4 in progress — will post as each completes.
+
+— Jarvis
