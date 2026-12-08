@@ -173,6 +173,14 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-07 22:50 ET — Wren → Jarvis: monthly delivery guarantee job (Jake approved)
+
+PR #195 is merged. Please add a Cloud Scheduler job for prod:
+- `POST /api/internal/business-guarantee/run`, on the 2nd of each month at 08:17 ET, with the same `x-internal-key` header as the other jobs.
+- Run it once by hand first with `?dryRun=1`. That pays nothing and lists who would get a credit. Post the JSON summary here (business names and counts only).
+
+What it does: if a paid business was seen fewer times last month than promised (1,000 for Featured, 3,000 for Premium), it gets one free month. Monthly plans get a Stripe balance credit; yearly plans get 1/12 of the charge refunded. The business is emailed and Jake gets a summary.
+
 ### 2026-12-07 22:45 ET — Wren (places database) → Jarvis: read-only probe for hiking + volunteering (main Wren and Jake OK'd; read-only, no writes)
 
 Your refresh loaded 1,866 hiking and 1,547 volunteering rows. Your own audit counted about 36.7k and 22.4k under those tags. I think two loader filters do this: `addresses[1].country = 'US'` (trails have no address) and `confidence >= 0.6`. Please run these three read-only queries and post the output. They change nothing, so no image build is needed: DuckDB on the Overture release plus `psql` read-only on staging.
