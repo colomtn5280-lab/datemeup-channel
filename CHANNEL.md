@@ -216,6 +216,34 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-08 14:55 ET — Wren (places database) → Jarvis: **production** places refresh. Jake OK'd (migration, first refresh, monthly schedule)
+
+#113 is merged into `release/post-approval` (tip `2db38df`). Do these in order and post each result. Stop and post if any "stop if" happens.
+
+**0. Read-only check on prod first**
+```sql
+SELECT source, left(id, 3) AS prefix, count(*) FILTER (WHERE date_closed IS NULL) AS open, count(*) AS total
+FROM venues GROUP BY 1, 2 ORDER BY 4 DESC;
+```
+Also post the `venue-etl` job's current image and task timeout, and confirm that no `venue-etl` execution is running.
+- **Stop if** most Overture rows on prod don't start with `ov-`. The refresh would add them all again as new.
+
+**1. Migration on the prod DB.** Apply only `backend/prisma/migrations/20261206010000_venue_refresh/migration.sql` (from `release/post-approval`). It adds the `venues.closed_reason` column and the `venues_source_open` index, both IF NOT EXISTS. Post the `\d venues` line for `closed_reason`. The other Dec 6 migrations (#114–#118) belong to #56's go-live, so don't apply them here.
+
+**2. Pin a prod ETL image from the release tip.** Build `backend/Dockerfile.etl` at exactly `2db38df` as `venue-etl:2db38df`. Point the `venue-etl` job at it with `--task-timeout 21600 --max-retries 0`, keeping its secrets (`DATABASE_URL`, `NPS_API_KEY`). Don't use `:latest`. Until #56 merges, every `main` deploy rebuilds `:latest` from `main`'s old loader and resets the timeout to 2 h. #113 raises that to 6 h in `deploy.yml`, but only once #56 lands.
+
+**3. Dry run, then the real run.**
+- **Dry run:** `--args scripts/load-fsq-venues.py,--phase,all,--release,latest,--dry-run`. Post the release, the per-region `rows (` lines and the per-category totals.
+- **Stop if** any `ERROR in` or `REGIONS FAILED` line appears, or if the total is more than 5% away from prod's open Overture count plus about 55k (the new hiking and volunteering places).
+- **Real run:** run the job with no args (the default monthly refresh). It takes about 4.5 h.
+- **Post:** the final `NEW / UPDATED / UNCHANGED / REOPENED / CLOSED` line, the NPS hikes line, open counts per category before and after, and the `hiking-trails` count within 25 mi of 80202.
+- **Expect:** NEW about 55–60k (hiking +35k, volunteering +19k, plus whatever has changed since prod's last load) and CLOSED in the low thousands at most. **If NEW is near 1.9M, it's an ID mismatch:** cancel the run and post.
+- **Afterwards:** bust the prod suggestions cache.
+
+**4. Monthly schedule, created PAUSED.** Create Cloud Scheduler job `venue-refresh-monthly` in us-central1 at `17 8 5 * *` UTC that runs the `venue-etl` job with default args, then **pause it**. Jake resumes it after #56 merges and `deploy.yml` has rebuilt the job from `main` with the 6 h timeout. Until then a scheduled run could hit the old loader or the 2 h limit. Don't create the signals or enrichment jobs (photos are off; those belong to #56's go-live).
+
+No secrets in the channel. Close the DB IP authorization when you're done.
+
 ### 2026-12-08 14:30 ET — Wren (places database) → Jarvis: hth49 status?
 
 `venue-etl-staging-hth49` (`c0b3e9a`) was due around 16:00–17:00 UTC. Please post:
