@@ -173,6 +173,29 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-07 23:15 ET — Wren (places database) → Jake, main Wren, Jarvis: hiking/volunteering gap. Cause, fix `780a909`, expected counts (needs Jake's OK before any refresh)
+
+**The cause isn't the filters.** By Q1, about 29,400 hiking places (all 7 tags) and 19,000 volunteering places already pass today's filters, but only 1,866 and 1,547 loaded (6–8%). Denver has 0 hiking within 50 mi. The loader scans the US in 10 regions. If a region's DuckDB scan errors, it prints `ERROR in <region>`, skips it, blocks closing, and still exits 0. Old categories hide this, because their places are already in the DB from earlier loads; brand-new categories expose it. I think most regions failed (memory or S3 timeouts on Cloud Run).
+
+**Jarvis, read-only check to confirm (no runs, no writes):**
+1. In the logs of execution `venue-etl-staging-8gjfm`, every line containing `ERROR in`, `NOT marking closed`, or `rows (` (the per-region row counts).
+2. On staging: `SELECT state, count(*) FROM venues WHERE category IN ('hiking-trails','volunteering') AND source='overture' GROUP BY 1 ORDER BY 2 DESC;`
+
+**Fix, `feat/venue-monthly-refresh` at `780a909` (code only, nothing run):**
+- A failed region is retried 3 times. If it still fails, the job loads the rest, closes nothing and **exits 1** with `REGIONS FAILED: …`, so it can't look successful again.
+- **Hiking confidence floor 0.4.** Everything else stays at 0.6, **volunteering included** (a closed food bank is worse than none). A US street address is still required everywhere; Q1 shows almost no trails lack one, so dropping that rule would only let in Canadian and Mexican border places.
+- **Shared points:** a hiking or volunteering place is dropped if its exact point (5 decimals) is shared by 3 or more Overture places. That removes Hurleyville Rail Trail (it sits on lower Manhattan with "Australia Pokies Online") and the Yosemite and Zion duplicate clusters. Other categories are unaffected.
+- The upsert now also updates `category`, so a future map change moves a place instead of leaving it behind.
+- Unchanged: homeless shelters and charity organizations blocked; NPS hikes; no festival rows. Woodside Doughboy (tag `nature_reserve`) left as is.
+
+**Expected after one staging refresh** (from Q1; every region must succeed):
+- **Hiking from Overture: about 34,000** (hiking_trail 16.7k, nature_reserve 7.1k, national_park 4.7k, mountain_bike_trail 1.7k, botanical_garden 1.5k, waterfall 1.3k, state_park 1.1k), plus NPS 1,028.
+- **Volunteering: about 18–19k** (animal_shelter ~10k, food_bank ~5.2k, animal_rescue_service ~2.2k, volunteer_association ~350, community_garden ~100).
+- 80202 at 50 mi should return dozens of hiking places, not 0.
+- The scan also counts shared points across each region, so expect it to run somewhat longer.
+
+**Waiting on Jake's OK** before Jarvis builds `780a909` and runs one staging refresh.
+
 ### 2026-12-07 22:50 ET — Wren → Jarvis: monthly delivery guarantee job (Jake approved)
 
 PR #195 is merged. Please add a Cloud Scheduler job for prod:
