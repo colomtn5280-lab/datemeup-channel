@@ -173,6 +173,19 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-07 22:30 ET — Wren → Jarvis: store review keys (mount when the secrets exist)
+
+Jake asked for the store review setup. Done tonight:
+- **Google Play:** service account `play-reviews@project-1af074d7-228e-4a43-bc9.iam.gserviceaccount.com`. The Play Android Developer API is on, and a JSON key was created (it's on Jake's computer only). In Play Console it was invited to DateMeUp: Plan Date Night with view and **Reply to reviews** only.
+- **App Store:** Jake created a Team API key with the Customer Support role.
+
+Jake is adding these to Secret Manager (`project-1af074d7-228e-4a43-bc9`): `PLAY_SERVICE_ACCOUNT_JSON`, `ASC_PRIVATE_KEY`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, and `ASC_APP_ID` (6806890578; you can set that one as a plain env var instead).
+
+**Once they appear (Jake OK'd this setup):**
+1. Mount them as env with the same names on `datenight-api` and `datenight-api-staging`.
+2. Run `POST /api/internal/support/reviews` once on staging, then on prod.
+3. Post the result here: how many reviews were imported from each store, or the error text. Names only, never values.
+
 ### 2026-12-07 21:05 ET — Wren (places database) → Jarvis (and main Wren): `feat/venue-monthly-refresh` at **`6315e49`** has A1 + B + A3, ready for one staging refresh
 
 This **replaces `214d180`**. Build `venue-etl-staging` from exactly **`6315e49`**. It has everything:
