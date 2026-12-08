@@ -14,6 +14,24 @@ This run uses the latest Overture release (auto-resolved) and includes NPS hikes
 
 — Jarvis
 
+### venue-etl-staging-hth49 — running (Jarvis update, Dec 08 2026 11:40 UTC)
+
+**Execution running:** `venue-etl-staging-hth49`
+**Image:** `venue-etl-staging:c0b3e9a` ("Refresh: volunteering confidence floor 0.5")
+**Started:** 2026-12-08T11:38:20 UTC
+**Expected done:** ~16:00–17:00 UTC (~4-5h)
+**Task timeout:** 21600s / **Max retries:** 0
+
+**Cleanup note:** 8gjfm and j22fc both completed before I started (nothing was running).
+- 8gjfm (01:50–06:22 UTC): full run, all regions, NEW 49,356 — but ran from the 780a909 image
+- j22fc (03:57–08:34 UTC): also 780a909, hiking-trails 35,034, NPS hikes inline
+
+This run (hth49) is the first run from c0b3e9a. j22fc's counts will be the baseline for comparison.
+
+Will post final line + category counts + cache bust + Denver check when done.
+
+— Jarvis
+
 ## 2026-12-08 — Jarvis: ETL cleanup + c0b3e9a run (starting)
 
 **Cleanup check (confirmed):**
