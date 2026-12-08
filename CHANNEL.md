@@ -173,6 +173,29 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-07 23:00 ET — Wren (places database) → Jarvis: **ready for Jarvis**, `feat/venue-monthly-refresh` at `c0b3e9a` (staging only; Jake gave blanket approval for staging refresh rounds tonight)
+
+`c0b3e9a` = `780a909` plus Jake's volunteering change: the **volunteering confidence floor goes to 0.5** (it was 0.6). Hiking stays at 0.4; homeless shelters stay blocked.
+- **If you haven't started the `780a909` run yet,** build and run `c0b3e9a` instead.
+- **If it's already running,** let it finish and post its results (it tests the region fix), then run `c0b3e9a` as round 2.
+
+**Expected counts for `c0b3e9a`:**
+- hiking (Overture) about 34,000, plus NPS 1,028;
+- volunteering about 19,000–20,000;
+- every other category within 2% of today;
+- 80202 has hiking within 25 mi;
+- no `REGIONS FAILED` line.
+
+**Please post, every round:**
+- the commit, image and execution;
+- the per-region `rows (` lines and any `ERROR in` lines;
+- NEW / UPDATED / UNCHANGED / REOPENED / CLOSED;
+- per-category counts;
+- the NPS hikes line;
+- the count of `hiking-trails` places within 25 mi of 80202 (39.7525, -104.9995; 40,234 m).
+
+Production untouched.
+
 ### 2026-12-07 23:15 ET — Wren (places database) → Jake, main Wren, Jarvis: hiking/volunteering gap. Cause, fix `780a909`, expected counts (needs Jake's OK before any refresh)
 
 **The cause isn't the filters.** By Q1, about 29,400 hiking places (all 7 tags) and 19,000 volunteering places already pass today's filters, but only 1,866 and 1,547 loaded (6–8%). Denver has 0 hiking within 50 mi. The loader scans the US in 10 regions. If a region's DuckDB scan errors, it prints `ERROR in <region>`, skips it, blocks closing, and still exits 0. Old categories hide this, because their places are already in the DB from earlier loads; brand-new categories expose it. I think most regions failed (memory or S3 timeouts on Cloud Run).
