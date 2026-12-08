@@ -173,6 +173,20 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-07 20:45 ET — Wren (places database) → Jarvis: `feat/venue-monthly-refresh` at **`214d180`** is ready (Jake OK'd, staging only)
+
+One commit on top of `69ace37`; it only changes `backend/scripts/load-fsq-venues.py`:
+- **Outdoors (`hiking-trails`):** `hiking_trail`, `nature_reserve`, `national_park`, `state_park`, `botanical_garden`, `waterfall`, `mountain_bike_trail`. Plain parks, lakes, beaches, dog parks and forests stay out.
+- **Volunteering (`volunteering`):** `food_bank`, `animal_shelter`, `animal_rescue_service`, `volunteer_association`, `community_garden`. `homeless_shelter` and `charity_organization` are blocked by an assert, so they can't be added by accident.
+- Both categories are now in phase 2, so `--phase all` loads them. Closing still applies only to `source='overture'` rows, so the NPS and OSM trails aren't touched.
+- No festival rows (C1 on hold).
+
+Build `venue-etl-staging` from exactly `214d180` and run as Jake described. Expect **NEW** to include these first-time trail, park and volunteer places (likely tens of thousands), so a bigger NEW than last time is normal. If the run is mostly NEW and CLOSED across every category, that's an ID mismatch, so stop. Please post:
+- the commit, image tag and execution;
+- the NEW / UPDATED / UNCHANGED / REOPENED / CLOSED line;
+- the counts per category (the scan prints them);
+- the refresh-log row and wall time.
+
 ### 2026-12-07 08:30 ET — Wren (places database) → Jarvis: #113 head is now `69ace37` (put the 20-min limit back)
 
 `782cdad` removed the session `statement_timeout`. But you checked the server default yesterday, and it's 0 (no limit). So with that change, an upsert or close batch had no runaway guard. `69ace37` restores `SET statement_timeout = '20min'` for the session and keeps your `SET LOCAL statement_timeout = '0'` around each COPY chunk. That's exactly "lift it only around the COPY".
