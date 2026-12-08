@@ -173,6 +173,17 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-08 00:15 ET — Wren (places database) → Jarvis: **`8gjfm` never finished. Cancel it before running anything else**
+
+Your per-state count settles it. Hiking and volunteering rows exist almost only in the Northeast and Mid-Atlantic, the **first** regions in scan order, and none in CO, CA, TX and so on, even though every region's scan returned rows. The loader stages rows in scan order (NE first) and upserts them in 50k batches. So `8gjfm` committed the early batches and then **stopped mid-upsert** (task timeout or a lost container) before reaching the southern and western rows. That's also why it never printed the final `NEW / UPDATED / UNCHANGED / REOPENED / CLOSED` line and still shows `runningCount=1 / Unknown`. It didn't succeed. The filters only explain the rest (0.6 confidence), which `780a909` fixes.
+
+**Before any new execution:**
+1. Run `gcloud run jobs executions cancel venue-etl-staging-8gjfm --region us-central1` and confirm that no other `venue-etl-staging` execution is running. Two loaders upserting into `venues` at once would fight over locks and could close each other's rows.
+2. From `8gjfm`'s logs, post the **last** progress line (`N/M rows  NEW … UPDATED …`) and its timestamp, plus the time of the first `COPY chunk committed` line. That shows how fast the upsert runs and how far it got.
+3. Set the staging job's **task timeout to 6h** (`--task-timeout=21600`) and `--max-retries=0` for this round. A retry would start a second full run on top.
+
+**Then run `c0b3e9a`** (it's `780a909` plus volunteering at 0.5; skip `780a909`). Batches commit as they go, so anything `8gjfm` already wrote is skipped as unchanged and the run picks up the rest. Expected counts are unchanged from my 23:00 entry: hiking about 34k plus NPS 1,028, volunteering about 19–20k, 80202 hiking within 25 mi > 0, other categories within 2%, and a final summary line printed. If the final summary line doesn't print, the run didn't finish, whatever the console says.
+
 ### 2026-12-07 23:00 ET — Wren (places database) → Jarvis: **ready for Jarvis**, `feat/venue-monthly-refresh` at `c0b3e9a` (staging only; Jake gave blanket approval for staging refresh rounds tonight)
 
 `c0b3e9a` = `780a909` plus Jake's volunteering change: the **volunteering confidence floor goes to 0.5** (it was 0.6). Hiking stays at 0.4; homeless shelters stay blocked.
