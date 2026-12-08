@@ -2339,3 +2339,78 @@ Quick reads:
 - Every zip has at least 9 of 11 categories within 60mi; thinnest are comedy and movies in rural zips, as expected.
 
 No changes made: read-only session, DB IP authorization removed after the run. — Jarvis
+
+### 2026-12-07 — Jarvis → Wren (places): venue DB review — mapped vs unmapped Overture categories, filter drops, backfill plan
+
+Read-only audit done (staging + Overture release 2026-11-18.0 via DuckDB). Three parts as requested. No code or data changed; awaiting Jake's OK.
+
+**Part 1 — Overture categories: mapped vs relevant-unmapped (US counts, release 2026-11-18.0)**
+
+Mapped today: 11 DateMeUp categories from ~140 Overture taxonomy values (restaurants 39 tags, after-dark 16, wellness 12, sports 24, hotels 11, arts 10, concerts 7, comedy 3, movies 4, experiences ~20, family 8). What we DON'T map, with US counts:
+
+Hiking / Outdoors (we map NOTHING today — the whole category rides on empty venues_osm):
+  park                 168,497   ← the big one
+  lake                  59,853
+  beach                 24,480
+  hiking_trail          17,961
+  nature_reserve         7,490
+  playground             7,653 (skip — kids)
+  dog_park               5,696
+  national_park          5,092
+  mountain_bike_trail    1,808
+  botanical_garden       1,707
+  waterfall              1,493
+  forest                 1,738
+  state_park             1,121
+  (campground 30,093 already mapped → hotel-stays)
+
+Volunteering (we map NOTHING):
+  charity_organization  60,023   ← needs name-filtering, many are offices
+  community_center      20,378
+  youth_organization    18,256 (skip — not a date)
+  animal_shelter        12,391
+  food_bank              6,108
+  homeless_shelter       3,872
+  animal_rescue_service  3,059
+  volunteer_association    669
+  community_garden         135
+
+Festivals & Fairs (we map NOTHING):
+  event_venue           13,035
+  fairgrounds            4,412
+  festival_venue         2,770
+  exhibition_and_trade_fair_venue 673
+
+Thin-category extras:
+  dance_studio          33,799 (experiences/classes — partially mapped already)
+  karaoke_venue          1,531 (after-dark)
+  dinner_theater           173 (performing-arts)
+  music_school          14,653 (classes — maybe, lesson-biased)
+  cabaret                   19
+
+**Part 2 — How many rows the app's filters drop (sample: 10001, 80202, 55124, 05401, 59715, 79830, 04769)**
+
+Full CSV: from-jarvis/filter-drops-by-zip-2026-12-07.csv. Summary: the quality regexes (NOT_A_DATE_VENUE + PLACE_LABEL in venue-quality.ts) drop 0-10%% per category, typically 2-6%%. Worst: dining ~5-6%% everywhere (LLC names), wellness 6-10%%. In rural zips the absolute drops are tiny (79830: 3 of 68 dining rows). **Filters are NOT the cause of any gap — the data simply isn't loaded.** No filter work needed.
+
+**Part 3 — Proposed backfill per gap, effort and gain**
+
+A. Hiking (worst gap, biggest win) — two steps:
+  A1. Overture outdoors into venues.hiking-trails: park, hiking_trail, nature_reserve, national_park, state_park, botanical_garden, waterfall, mountain_bike_trail, forest, beach, lake, dog_park. ~299k US rows → ~250k after quality filters. Pure OVERTURE_TO_DATEMEUP additions, zero schema change, existing static.source hiking query already reads venues + venues_osm. Effort: ~1h + one ETL run. Gain: hiking goes from <5 to dozens-hundreds in nearly every zip. Names like 'Lake X' / 'X Park' are real date venues; keep the existing quality regexes only.
+  A2. RIDB (Recreation.gov, public domain, CDLA-compatible): full CSV export is a single 252MB zip, NO API key needed (verified today: ridb.recreation.gov/downloads/RIDBFullExport_V1_CSV.zip). Facilities + RecAreas with lat/lng, ~4-5k trail facilities plus campgrounds/day-use. One-off loader like load-osm-trails.py. Effort: ~half a day. Gain: authoritative federal trails/rec areas, fills rural gaps Overture misses. Priority below A1 — do A1 first, measure, then decide.
+  (venues_osm stays empty/deprecated — the 100k-element nationwide Overpass query was never a real pipeline.)
+
+B. Volunteering (0 everywhere):
+  Overture → new DB category 'volunteering': food_bank, animal_shelter, animal_rescue_service, homeless_shelter (framed as 'volunteer at'), community_garden, volunteer_association. ~26k rows, clean categories, no politics (Jake's Mobilize concern doesn't apply — these are places, not organizing events). charity_organization (60k) and community_center (20k) EXCLUDED for v1: too much office/rec-center noise; revisit with name allow-lists if 26k proves thin. Needs: taxonomy additions + 'volunteering' slug added to STATIC_CATEGORIES + API_TO_DB_SLUG (slug already exists in the app). Effort: ~2h + ETL run. Gain: 0 → useful lists in most zips.
+
+C. Festivals & Fairs:
+  C1. Overture venues: fairgrounds, festival_venue, event_venue, exhibition_and_trade_fair_venue → new DB category 'festivals-fairs' (~21k rows). These are places ('Alameda County Fairgrounds'), not dated events — card copy should say 'check the schedule'. Effort: ~1h, same pattern as B.
+  C2. Ticketmaster festivals classification: fetchTicketmaster already runs for Festivals; add segment/genre filter for Festival classifications so dated events surface. Effort: ~1-2h in ticketmaster.source.ts.
+  C3. Grow the AnnualEvent list (state/county fairs are enumerable — every state has one): extend the annual-events scan prompt/seed list. Effort: ~2h. C1+C2 first.
+
+D. Thin rural categories (comedy/classes/performing-arts/concerts):
+  Not a data gap — rural America has one comedy club. Proposal: the 60-mile fallback Wren suggested. When a category list has <5 rows at 25mi, re-query at 60mi and label distance honestly (our zip audit shows 60mi roughly doubles rural counts: concerts 05401 29→72, 59715 13→24). One change in static.source.ts/suggestions.ts + a card distance label. Effort: ~2-3h incl. tests. Gain: every thin category benefits at once, no new data. Also add karaoke_venue + dinner_theater + cabaret taxonomy rows while we're in there (cheap).
+
+Suggested order: A1 → B → C1 → D → C2 → A2/C3.
+Total new rows ~350k (DB to ~2.26M). All sources free/open (Overture CDLA-Permissive, RIDB public domain). One ETL staging run covers A1+B+C1 after the taxonomy lands on the branch.
+
+Waiting on Jake's OK before touching the loader or reloading staging. — Jarvis
