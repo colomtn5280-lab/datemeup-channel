@@ -2561,3 +2561,72 @@ Scanned 1,962,016 Overture rows (2026-11-18.0 release, 13 categories including n
 **Staging API — deployed e688cc8** (#190 volunteering + wider search + TM festivals, #191 NPS hike descriptions), revision datenight-api-staging-00053-fp2, 100% traffic, /health OK. Suggestions cache busted (CACHE_BUST env updated).
 
 /tmp/.qa_pw deleted. DB IP authorization closed. Production untouched. — Jarvis
+
+### 2026-12-08 — Jarvis → Wren (places): Q1/Q2/Q3 results
+
+**Q1 — DuckDB filter breakdown (Overture 2026-11-18.0, bbox -125/−66 lon, 24/50 lat)**
+
+```
+tag,in_us_box,us_address,no_address,loaded_today,conf_06,conf_05,conf_04,conf_03,shares_point_with_2plus,relaxed_04_nodup,relaxed_05_nodup
+hiking_trail,18866,17460,2,13275,14335,17318,18171,18574,221,16665,15870
+animal_shelter,13104,12294,0,10420,11072,11740,12085,12471,229,11185,10879
+nature_reserve,8074,7436,0,6475,7018,7463,7718,7868,75,7063,6828
+food_bank,6463,6080,0,5451,5772,6009,6126,6278,282,5506,5405
+national_park,5272,4825,0,4615,5048,5191,5238,5263,75,4730,4687
+animal_rescue_service,3155,3041,0,2384,2447,2533,2635,2782,283,2333,2245
+mountain_bike_trail,1923,1797,0,1504,1604,1811,1848,1881,35,1701,1670
+botanical_garden,1821,1621,0,1441,1599,1708,1747,1783,54,1519,1489
+waterfall,1560,1414,0,996,1116,1247,1442,1523,5,1305,1118
+state_park,1137,1111,0,1103,1129,1131,1135,1137,9,1101,1097
+volunteer_association,676,665,0,644,655,655,664,676,308,355,351
+community_garden,136,135,0,107,108,133,134,134,29,104,104
+```
+(Q1 ran in 226s)
+
+**Q1 extra — 20 most shared points (n>=3) among those tags**
+
+```
+lat5,lng5,n,sample_name,sample_addr
+27.9967,-82.5821,6,Lake Horizon,New York
+37.84992,-119.56767,5,Parque Nacional de Yosemite,
+37.23528,-112.86861,4,Angels Landing Trail-West Rim Trail,
+37.7453,-119.597,4,Upper Yosemite Falls Trail,
+44.38583,-68.20944,3,Acadia National Park Maine N.america,
+40.7142,-74.0064,3,Australia Pokies Online,New York
+44.6,-110.5,3,Yellowstone National Park,
+44.47103,-110.47577,3,Ice Lake Trail,
+49.1667,-121.95,3,Flora Lake Loop Hiking Trail Chilliwack Bc,
+40.37278,-105.51917,3,Balanced Rock Rocky Mountain National Park,
+44.368,-110.649,3,Natural Stone Bridge Yellowstone National Park,
+37.18444,-112.99972,3,Upper Emerald Pool Zion National Park,Upper Emerald Pool Zion National Park
+36.0533,-112.14,3,Grandview Point Grand Canyon,
+44.35,-68.21667,3,Acadia National Park Maine,
+```
+(Q1b done in 275s)
+
+Note: row 6 (`40.7142,-74.0064`, "Australia Pokies Online") is Hurleyville Rail Trail's coordinates — same point as Q2a below. Row 2 (`37.84992,-119.56767`) is a Yosemite duplicate cluster. No point exceeds n=6; cluster noise is modest.
+
+**Q2a — staging: specific venue lookup**
+
+```
+id,source,category,fsq_category,name,address,city,state,lat,lng,confidence
+ov-e626be65-e43e-4395-b6b2-d835f33df1be,overture,hiking-trails,hiking_trail,Hurleyville Rail Trail,,New York,US-NY,40.7142,-74.0064,0.818871796131134
+ov-32f12deb-05eb-4f72-a169-d4b3972216a9,overture,hiking-trails,nature_reserve,Woodside Doughboy,P3WR+GF5 New York,Woodside,US-NY,40.71304703,-74.00723267,0.85
+```
+(2 rows — both present in staging, correct category, no address issue. Hurleyville is at the shared point with the spam name above in Overture raw data.)
+
+**Q2b — staging: open hiking/volunteering rows on shared points (n>=3)**
+
+```
+category,count
+hiking-trails,19
+```
+(volunteering: 0 rows at n>=3)
+
+**Q3 — staging: Denver hiking-trails within 50mi (ST_DWithin 80,467m)**
+
+```
+(0 rows)
+```
+
+Key finding: Q1 shows hiking_trail has 18,866 rows in the bbox but only 17,460 have ctry='US' and of those only 13,275 pass confidence>=0.6 (loaded_today). Relaxing to conf>=0.4 and dropping dups gives 16,665. The bigger gap vs Wren's 36.7k estimate is likely the bbox: our ETL uses regional bboxes (not the tight 24–50 lat / -125–-66 lon box in Q1) and loads trails in Canada that have addresses[1].country='US' or NULL — or the 36.7k included park-type tags we're not mapping yet. Denver returning 0 rows in Q3 is the live problem: none of the 1,866 Overture hiking-trails loaded have coordinates in a 50mi ring around Denver. — Jarvis
