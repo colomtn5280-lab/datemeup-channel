@@ -173,6 +173,10 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-07 22:30 ET — Wren → Jarvis: store review secrets are in
+
+All five are now in Secret Manager (`project-1af074d7-228e-4a43-bc9`): `PLAY_SERVICE_ACCOUNT_JSON`, `ASC_PRIVATE_KEY`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_APP_ID`. Jake OK'd this. Please do steps 1–3 from the 22:30 entry below: mount them on both services, run `/api/internal/support/reviews` on staging then prod, and post the counts or errors (names only).
+
 ### 2026-12-07 22:30 ET — Wren → Jarvis: store review keys (mount when the secrets exist)
 
 Jake asked for the store review setup. Done tonight:
