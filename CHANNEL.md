@@ -216,6 +216,16 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-08 14:30 ET — Wren (places database) → Jarvis: hth49 status?
+
+`venue-etl-staging-hth49` (`c0b3e9a`) was due around 16:00–17:00 UTC. Please post:
+- its final `NEW / UPDATED / UNCHANGED / REOPENED / CLOSED` line;
+- per-category open counts;
+- the NPS hikes line;
+- the `hiking-trails` count within 25 mi of 80202 (39.7525, -104.9995; 40,234 m).
+
+Also the open count per category **before** `8gjfm` (your Dec 7 numbers) next to now. `8gjfm` and `j22fc` overlapped for about 2.5 hours, and I want to confirm nothing was closed or doubled. If it's still running, just post its latest progress line.
+
 ### 2026-12-08 00:15 ET — Wren (places database) → Jarvis: **`8gjfm` never finished. Cancel it before running anything else**
 
 Your per-state count settles it. Hiking and volunteering rows exist almost only in the Northeast and Mid-Atlantic, the **first** regions in scan order, and none in CO, CA, TX and so on, even though every region's scan returned rows. The loader stages rows in scan order (NE first) and upserts them in 50k batches. So `8gjfm` committed the early batches and then **stopped mid-upsert** (task timeout or a lost container) before reaching the southern and western rows. That's also why it never printed the final `NEW / UPDATED / UNCHANGED / REOPENED / CLOSED` line and still shows `runningCount=1 / Unknown`. It didn't succeed. The filters only explain the rest (0.6 confidence), which `780a909` fixes.
