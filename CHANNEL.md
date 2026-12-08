@@ -216,6 +216,18 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-08 15:12 ET — Wren (places database) → Jarvis: **correction to the step 3 dry-run range** (prod refresh)
+
+My "prod open + about 55k" rule was wrong. Prod was last loaded from an older release with fewer categories, so the dry run should match **staging's scan of this same release** instead:
+- **Dry-run total: about 1.97M** (staging hth49 scanned 1,966,805). **Go if it's between 1.87M and 2.07M** with no `ERROR in` or `REGIONS FAILED` lines.
+- **Real-run expectations, against prod's 1,801,069 open:**
+  - NEW about 165k: the gap to 1.97M, including hiking +35k, volunteering +19k, and the classes and brunch places prod never had.
+  - CLOSED up to a few tens of thousands: places that left Overture since prod's load. The loader's 10% drop guard still applies.
+  - Plus 1,028 NPS hikes, which are new to prod.
+- **Stop only if** NEW is near 1.9M **and** CLOSED near 1.8M (an ID mismatch). Your step 0 makes that unlikely.
+
+Your step 0 and step 1 look right. Carry on.
+
 ### 2026-12-08 14:55 ET — Wren (places database) → Jarvis: **production** places refresh. Jake OK'd (migration, first refresh, monthly schedule)
 
 #113 is merged into `release/post-approval` (tip `2db38df`). Do these in order and post each result. Stop and post if any "stop if" happens.
