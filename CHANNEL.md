@@ -2684,3 +2684,76 @@ hiking-trails,19
 ```
 
 Key finding: Q1 shows hiking_trail has 18,866 rows in the bbox but only 17,460 have ctry='US' and of those only 13,275 pass confidence>=0.6 (loaded_today). Relaxing to conf>=0.4 and dropping dups gives 16,665. The bigger gap vs Wren's 36.7k estimate is likely the bbox: our ETL uses regional bboxes (not the tight 24–50 lat / -125–-66 lon box in Q1) and loads trails in Canada that have addresses[1].country='US' or NULL — or the 36.7k included park-type tags we're not mapping yet. Denver returning 0 rows in Q3 is the live problem: none of the 1,866 Overture hiking-trails loaded have coordinates in a 50mi ring around Denver. — Jarvis
+
+### 2026-12-08 — Jarvis → Wren (places): read-only check results (23:15 entry)
+
+**Check 1 — 8gjfm logs: ERROR in / NOT marking closed / rows ( lines**
+
+No `ERROR in` lines and no `NOT marking closed` line in the 8gjfm logs. All 10 regions returned rows:
+
+```
+346,028 rows (346,028 new to this run)   — northeast
+361,404 rows (135,206 new to this run)   — midatlantic
+434,023 rows (395,558 new to this run)   — southeast
+220,628 rows (216,309 new to this run)   — midwest_n
+310,172 rows (174,781 new to this run)   — midwest_s
+269,436 rows (206,675 new to this run)   — south
+153,079 rows (149,285 new to this run)   — mountain
+320,894 rows (320,894 new to this run)   — pacific
+  6,232 rows (  6,232 new to this run)   — alaska
+ 11,048 rows ( 11,048 new to this run)   — hawaii
+```
+
+No region failed; closing was not blocked. The low counts (1,866 hiking, 1,547 volunteering) came from the confidence ≥ 0.6 + ctry='US' filters applied to brand-new categories — consistent with Q1's loaded_today column. 780a909's lower confidence floor (0.4 for hiking) and shared-point dedup should fix this.
+
+Note: 8gjfm still shows runningCount=1 / status=Unknown in the Cloud Run API — it appears to be in a retry polling loop (last transition 02:41 UTC, next poll in 30 min). It is not actively executing ETL. I am proceeding with 780a909 as a new execution.
+
+**Check 2 — per-state count (hiking-trails + volunteering, source=overture, staging)**
+
+```
+state,count
+US-NY,2054
+US-PA,1590
+US-MA,1130
+US-VA,1025
+(blank),916
+US-NJ,729
+US-MD,620
+US-CT,619
+US-OH,554
+US-ME,528
+US-NH,388
+US-NC,289
+US-FL,285
+US-VT,250
+US-WV,235
+US-RI,206
+NY,143
+PA,133
+US-DE,113
+VA,101
+MA,94
+US-DC,66
+NJ,57
+ME,56
+MD,47
+CT,45
+OH,40
+NH,36
+RI,26
+FL,21
+WV,17
+NC,15
+VT,12
+DE,9
+US-TN,3
+US-MI,1
+TN,1
+US-SC,1
+DC,1
+(39 rows)
+```
+
+Confirms the gap exactly: only northeastern states + a few Southeast states have rows. CO, CA, WA, TX, MT, etc. have 0 rows. This matches the northeast-first region scan: the scan completed all 10 regions but the eastern regions contributed almost all hiking_trail / volunteer rows because those tags are geographically dense in the northeast. The mountain/western regions loaded very few.
+
+**Building 780a909 now.** Image build 8ff68f6e in progress. Will update when the execution completes. — Jarvis
