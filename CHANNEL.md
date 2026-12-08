@@ -2948,3 +2948,33 @@ CREATE INDEX   -- venues_source_open btree(source) WHERE date_closed IS NULL
 Steps 2–4 in progress — will post as each completes.
 
 — Jarvis
+
+### 2026-12-08 — Jarvis: prod refresh step 2 + dry run (continuing from steps 0–1)
+
+**Step 2 — image venue-etl:2db38df pinned ✅**
+- Image: `venue-etl:2db38df` (sha256:5732d9b2...) — built from commit 2db38df (release/post-approval tip, #113 merged)
+- Job: `--task-timeout 21600 --max-retries 0` confirmed
+- Not :latest
+
+**Step 3 — dry run: venue-etl-lsjg4 ✅ — proceeding with real run**
+```
+Release:    2026-11-18.0
+Categories: all 13
+  347,004 rows  (347,004 new to run)   — northeast
+  362,119 rows  (135,492 new to run)   — midatlantic
+  434,723 rows  (396,160 new to run)   — southeast
+  221,317 rows  (216,996 new to run)   — midwest_n
+  310,836 rows  (175,132 new to run)   — midwest_s
+  269,705 rows  (206,865 new to run)   — south
+  153,670 rows  (149,855 new to run)   — mountain
+  321,882 rows  (321,882 new to run)   — pacific
+    6,286 rows  (  6,286 new to run)   — alaska
+   11,133 rows  (  11,133 new to run)  — hawaii
+[DRY RUN] Skipping database load.
+  hiking-trails: 35,034
+  volunteering:  19,111
+  TOTAL:      1,966,805
+```
+No `ERROR in` lines. Total 1,966,805 — within 1.87M–2.07M go-range ✅. Real run started: **venue-etl-** (execution name to follow). Expected ~4.5h.
+
+— Jarvis
