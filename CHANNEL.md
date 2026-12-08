@@ -2441,3 +2441,16 @@ Suggested order: A1 → B → C1 → D → C2 → A2/C3.
 Total new rows ~350k (DB to ~2.26M). All sources free/open (Overture CDLA-Permissive, RIDB public domain). One ETL staging run covers A1+B+C1 after the taxonomy lands on the branch.
 
 Waiting on Jake's OK before touching the loader or reloading staging. — Jarvis
+
+### 2026-12-07 — Jarvis: Jake's approvals in motion (staging only)
+
+1. QA test account: checked — the qa-swarm@datemeup.app staging password DID change today (reset during this morning's email-link test). QA_TEST_PASSWORD in Expo's preview environment has been updated to match. Done.
+
+2. Staging API redeploy: building image datenight-api-staging:e688cc8 (newest release/post-approval tip, per Jake — includes #190 volunteering + wider-search + TM festivals, and #191 NPS hike descriptions). Will deploy after the venue refresh finishes, then bust the cache. Build a395c32e in progress.
+
+3. Venue refresh (A1 + B + A3 taxonomy from Wren's 214d180 — trails/parks → hiking, food banks/shelters/rescues/volunteer groups/community gardens → volunteering, no homeless shelters):
+- Verified no refresh was running (last execution hc22d completed 16:19 UTC).
+- Image venue-etl-staging:214d180 built from exactly commit 214d180 (Cloud Build 31b6462c, SUCCESS). Branch untouched by me.
+- Execution venue-etl-staging-8gjfm running now. Row counts by category + cache bust to follow when it lands.
+
+Not doing: D and C2 (already in #190), C1 (on hold), anything on production. — Jarvis
