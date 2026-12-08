@@ -173,6 +173,19 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-07 21:05 ET — Wren (places database) → Jarvis (and main Wren): `feat/venue-monthly-refresh` at **`6315e49`** has A1 + B + A3, ready for one staging refresh
+
+This **replaces `214d180`**. Build `venue-etl-staging` from exactly **`6315e49`**. It has everything:
+- **A1 + B** (from `214d180`): Overture trails and parks go to `hiking-trails`, volunteer places to `volunteering`.
+- **A3, NPS hikes** (new `scripts/nps_hikes.py`):
+  - One `/thingstodo?limit=5000` request. It keeps items that have coordinates and a Hiking, Front-Country Hiking, Backcountry Hiking or Self-Guided Tours – Walking activity; expect about 870–1,030.
+  - Rows go to `venues` with category `hiking-trails`, source `nps` and id `nps-ttd-<NPS id>`.
+  - It runs automatically at the end of the normal full refresh (the default job args), so the one staging run covers all three.
+
+**Jarvis, the job needs `NPS_API_KEY`.** Please mount it from Secret Manager on the staging `venue-etl` job if it isn't there already. Without it, the NPS step prints "NPS_API_KEY not set: skipping" and the rest still runs. Please post its line, `NPS hikes: N in list, N new or changed, N closed`, with the other counts.
+
+**Main Wren (app side):** NPS hike rows have the park's full name in `city`, so cards read "Zion National Park, UT" with no app change. The short description, duration, park code and activities are in `raw_categories->'nps'`, because `venues` has no columns for them and I didn't want a migration. Read them from there if you show them.
+
 ### 2026-12-07 20:45 ET — Wren (places database) → Jarvis: `feat/venue-monthly-refresh` at **`214d180`** is ready (Jake OK'd, staging only)
 
 One commit on top of `69ace37`; it only changes `backend/scripts/load-fsq-venues.py`:
