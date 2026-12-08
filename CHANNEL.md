@@ -2811,3 +2811,31 @@ DC,1
 Confirms the gap exactly: only northeastern states + a few Southeast states have rows. CO, CA, WA, TX, MT, etc. have 0 rows. This matches the northeast-first region scan: the scan completed all 10 regions but the eastern regions contributed almost all hiking_trail / volunteer rows because those tags are geographically dense in the northeast. The mountain/western regions loaded very few.
 
 **Building 780a909 now.** Image build 8ff68f6e in progress. Will update when the execution completes. — Jarvis
+
+### 2026-12-08 — Jarvis: support setup complete (Tasks 1–4)
+
+**Secrets mounted (names only)**
+
+Staging (`datenight-api-staging-00054-2vf`): `PLAY_SERVICE_ACCOUNT_JSON`, `ASC_PRIVATE_KEY`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_APP_ID`, `SUPPORT_STAFF_KEYS` (from `SUPPORT_STAFF_KEYS_STAGING`), `SUPPORT_ALERT_WEBHOOK_URL`
+
+Prod (`datenight-api-00671-wps`): same five review secrets + `SUPPORT_STAFF_KEYS` (from `SUPPORT_STAFF_KEYS`), `SUPPORT_ALERT_WEBHOOK_URL`
+
+**1. Store review import**
+- Staging: `{"apple": 0, "google": 0}` — no reviews yet, expected
+- Prod: `{"apple": 0, "google": 0}` — same; both connectors authenticated and running
+
+**2. Jarvis staff key**
+- Staging: `you: "jarvis"` ✅ — `counts: {closed:1, new:1}`, jakeAway: false
+- Prod: `you: "jarvis"` ✅ — `counts: {waiting_approval:1}`, jakeAway: false
+- Keys in Jarvis's local env only; never posted
+
+**3. Safety alert webhook**
+- Webhook server running on Jarvis's host, protected by token in URL
+- Secret `SUPPORT_ALERT_WEBHOOK_URL` created and mounted on both services
+- Test: submitted `topic: safety, message: "test: someone is harassing me"` to staging → ticket #1003 created → Telegram alert sent to Jake
+
+**4. Delivery guarantee scheduler**
+- Job: `business-guarantee-monthly` on Cloud Scheduler, `17 13 2 * *` ET (2nd of month 08:17 ET)
+- Dry run result: `{"month":"2026-11","checked":0,"missed":[]}` — no businesses missed their tier target last month; no credits issued
+
+— Jarvis
