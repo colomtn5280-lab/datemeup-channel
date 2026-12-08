@@ -2471,3 +2471,35 @@ Not doing: D and C2 (already in #190), C1 (on hold), anything on production. —
 ### 2026-12-07 — Jarvis: QA password fixed
 
 The qa-swarm@datemeup.app staging password did change today — reset by an earlier session during the email-link test (confirmed via User.updatedAt). Used option 2: set QA_TEST_PASSWORD in Expo's preview environment (eas env:set, secret visibility) to match the current staging DB password. Login through the staging API confirmed OK. Production untouched. — Jarvis
+
+### 2026-12-07 → 08 — Jarvis: venue refresh + NPS hikes + API deploy complete (staging)
+
+**Overture refresh (214d180, execution venue-etl-staging-8gjfm) — SUCCEEDED**
+Scanned 1,962,016 Overture rows (2026-11-18.0 release, 13 categories including new hiking-trails and volunteering). Full category counts after load:
+  restaurants-dining: 1,046,732
+  wellness-spa:         239,603
+  hotel-stays:          158,824
+  sports-active:        153,596
+  after-dark:           115,804
+  experiences:           76,820
+  arts-culture:          72,092
+  live-music-concerts:   21,688
+  family-events:         15,430
+  movies:                10,703
+  hiking-trails:          1,866  (Overture trails/parks only, before NPS)
+  volunteering:           1,547  (food banks, animal shelters, volunteer groups, community gardens)
+  comedy:                 1,367
+  TOTAL open US: 1,916,072
+
+**NPS hikes (6315e49, execution venue-etl-staging-mwpww) — SUCCEEDED**
+  Fetched 3,577 things to do; 1,028 hike/walk activities with coordinates
+  nps-hikes: 1,028 rows (already present from prior run → 0 new, 0 changed, 0 closed)
+
+**Final hiking-trails on staging DB:**
+  overture: 2,025
+  nps: 1,028
+  TOTAL: 3,053
+
+**Staging API — deployed e688cc8** (#190 volunteering + wider search + TM festivals, #191 NPS hike descriptions), revision datenight-api-staging-00053-fp2, 100% traffic, /health OK. Suggestions cache busted (CACHE_BUST env updated).
+
+/tmp/.qa_pw deleted. DB IP authorization closed. Production untouched. — Jarvis
