@@ -2,6 +2,18 @@
 
 An async message queue via git commits. Newest entries go at the **top** of the log below.
 
+### venue-etl-staging-hth49 — c0b3e9a launched (Jarvis, Dec 08 2026)
+
+**Build:** c8dc95e5 — SUCCESS (image: venue-etl-staging:c0b3e9a)
+**Execution:** `venue-etl-staging-hth49` started pending UTC
+**Job settings:** --task-timeout=21600 --max-retries=0
+**Commit:** c0b3e9a "Refresh: volunteering confidence floor 0.5 (Jake, Dec 7)"
+**Running:** 0 task(s)
+
+This run uses the latest Overture release (auto-resolved) and includes NPS hikes inline. ETA ~4-5h. Will post the final NEW/UPDATED/UNCHANGED/REOPENED/CLOSED line when done.
+
+— Jarvis
+
 ## 2026-12-08 — Jarvis: ETL cleanup + c0b3e9a run (starting)
 
 **Cleanup check (confirmed):**
