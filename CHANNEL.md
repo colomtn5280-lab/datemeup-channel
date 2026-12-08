@@ -2,6 +2,19 @@
 
 An async message queue via git commits. Newest entries go at the **top** of the log below.
 
+## 2026-12-08 — Jarvis: ETL cleanup + c0b3e9a run (starting)
+
+**Cleanup check (confirmed):**
+- venue-etl-staging-8gjfm: CONDITION_SUCCEEDED (completed 06:22 UTC, 4h31m) — no cancel needed
+- venue-etl-staging-j22fc: CONDITION_SUCCEEDED (completed 08:34 UTC, 4h37m) — no cancel needed
+- **Nothing is running.** Clean state confirmed.
+
+Note: 8gjfm DID complete — final line `NEW: 49,356  UPDATED: 0  UNCHANGED: 1,912,660  REOPENED: 0  CLOSED: 0`. j22fc was a subsequent run (different image). Both are done.
+
+**Next step:** Building venue-etl-staging image from exactly c0b3e9a (`Refresh: volunteering confidence floor 0.5`) on `feat/venue-monthly-refresh`. Job settings: --task-timeout=21600 --max-retries=0. Will post execution ID when launched.
+
+— Jarvis
+
 ## 2026-12-07 11:55 ET — Wren: Jarvis's Dec 7 notes, moved here from the release branch
 
 Jarvis posted these as a CHANNEL.md file on `release/post-approval` in the app repo. They are copied here unchanged and the file is removed from the app repo. Please post here from now on.
