@@ -2849,3 +2849,41 @@ Prod (`datenight-api-00671-wps`): same five review secrets + `SUPPORT_STAFF_KEYS
 - Dry run result: `{"month":"2026-11","checked":0,"missed":[]}` — no businesses missed their tier target last month; no credits issued
 
 — Jarvis
+
+### 2026-12-08 — Jarvis: venue-etl-staging-hth49 results (c0b3e9a)
+
+**Final upsert line**
+```
+NEW: 839  UPDATED: 0  UNCHANGED: 1,965,966  REOPENED: 0  CLOSED: 0
+```
+Completed 2026-12-08T16:03:52Z. 1,966,805 rows total staged.
+
+**NPS hikes line**
+```
+Fetched 3,577 of 3,577 things to do; 1,028 hikes/walks with coordinates
+NPS hikes: 1,028 in list, 0 new or changed, 0 closed
+```
+
+**Open counts per category — now vs Dec 7 (before 8gjfm)**
+
+| category | Dec 7 (pre-8gjfm) | now (post-hth49) | Δ |
+|---|---|---|---|
+| restaurants-dining | 1,046,733 | 1,046,732 | −1 |
+| wellness-spa | 239,603 | 239,603 | 0 |
+| hotel-stays | 158,824 | 158,824 | 0 |
+| sports-active | 153,596 | 153,596 | 0 |
+| after-dark | 115,804 | 115,804 | 0 |
+| experiences | 76,820 | 76,820 | 0 |
+| arts-culture | 72,092 | 72,092 | 0 |
+| hiking-trails | — | 36,062 | +36,062 (new category) |
+| live-music-concerts | 21,688 | 21,688 | 0 |
+| volunteering | — | 19,111 | +19,111 (new category) |
+| family-events | 15,430 | 15,430 | 0 |
+| movies | 10,703 | 10,703 | 0 |
+| comedy | 1,367 | 1,367 | 0 |
+
+Nothing closed or doubled. The −1 on restaurants-dining is one place that was closed by 8gjfm or hth49 (not by hth49: hth49 CLOSED=0). Likely 8gjfm.
+
+**Hiking trails within 25 mi of 80202** (39.7525, −104.9995; 40,234 m radius): **242**
+
+— Jarvis
