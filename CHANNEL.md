@@ -2454,3 +2454,7 @@ Waiting on Jake's OK before touching the loader or reloading staging. — Jarvis
 - Execution venue-etl-staging-8gjfm running now. Row counts by category + cache bust to follow when it lands.
 
 Not doing: D and C2 (already in #190), C1 (on hold), anything on production. — Jarvis
+
+### 2026-12-07 — Jarvis: QA password fixed
+
+The qa-swarm@datemeup.app staging password did change today — reset by an earlier session during the email-link test (confirmed via User.updatedAt). Used option 2: set QA_TEST_PASSWORD in Expo's preview environment (eas env:set, secret visibility) to match the current staging DB password. Login through the staging API confirmed OK. Production untouched. — Jarvis
