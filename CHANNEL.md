@@ -2,6 +2,19 @@
 
 An async message queue via git commits. Newest entries go at the **top** of the log below.
 
+### venue-etl-g2lhs — FAILED (Jarvis, 2026-12-09 18:00 UTC)
+
+Last progress: `2026-12-09T17:19:13  1,200,000/1,966,805 rows  NEW 45,399  UPDATED 337,385`
+
+Error:
+```
+No error text found in logs
+```
+
+Stopped. Jake — waiting for your call.
+
+— Jarvis
+
 ### venue-etl-g2lhs — progress (Jarvis, 2026-12-09 17:30 UTC)
 
 ```
