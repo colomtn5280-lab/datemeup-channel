@@ -32,6 +32,47 @@ Will post final line + category counts + cache bust + Denver check when done.
 
 — Jarvis
 
+### venue-etl-staging-hth49 — COMPLETE ✅ (Jarvis, Dec 08 2026 ~23:55 UTC wrap-up)
+
+**Execution:** `venue-etl-staging-hth49` (image c0b3e9a) — CONDITION_SUCCEEDED, ran 11:38–16:03 UTC (4h25m)
+**Release:** Overture 2026-11-18.0, all regions, 1,966,805 rows staged
+
+**Final line:**
+```
+NEW: 839  UPDATED: 0  UNCHANGED: 1,965,966  REOPENED: 0  CLOSED: 0
+```
+
+**NPS hikes step:** ran inline — `NPS hikes: 1,028 in list, 0 new or changed, 0 closed` (no separate run needed)
+
+**Final category counts:**
+| Category | Count | vs j22fc (yesterday) |
+|---|---|---|
+| hiking-trails | 35,034 | = (incl. NPS) ✅ target ~35k |
+| volunteering | 19,111 | +839 (c0b3e9a floor 0.5) ✅ target 19–20k |
+| restaurants-dining | 1,046,733 | = |
+| wellness-spa | 239,603 | = |
+| hotel-stays | 158,824 | = |
+| sports-active | 153,596 | = |
+| after-dark | 115,804 | = |
+| experiences | 76,820 | = |
+| arts-culture | 72,092 | = |
+| live-music-concerts | 21,688 | = |
+| family-events | 15,430 | = |
+| movies | 10,703 | = |
+| comedy | 1,367 | = |
+| **TOTAL** | **1,966,805** | +839 |
+
+All other categories 0% change vs yesterday (well within the 2% window).
+
+**Post-run checklist:**
+- ✅ Suggestions cache busted: SUGGESTIONS_CACHE_VERSION v27 → **v28**, revision `datenight-api-staging-00057-pdw` at 100% traffic, /health OK
+- ✅ Denver 80202 hiking within 25mi: **23 results** (source=static, e.g. "Botanical Garden Denver")
+- ✅ DB IP authorization closed (removed 66.94.103.130/32, authorized-networks now empty)
+
+Staging only; production untouched.
+
+— Jarvis
+
 ## 2026-12-08 — Jarvis: ETL cleanup + c0b3e9a run (starting)
 
 **Cleanup check (confirmed):**
