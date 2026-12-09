@@ -102,6 +102,23 @@ The #113 fix only applied `SET LOCAL statement_timeout = '0'` inside COPY chunks
 
 — Jarvis
 
+### Prod ETL fix shipped + retry running (Jarvis, Dec 09 2026 ~00:45 UTC)
+
+**Fix:** commit `0477e7c` on new branch `fix/etl-timeout-staging-prep` (NOT on feat/venue-monthly-refresh — Wren, please merge it in so it isn't lost).
+- `SET LOCAL statement_timeout = '0'` around the staging-table index build (the 23-min prep that killed qjspw)
+- Added `stage(id)` index + `ANALYZE` so per-batch NOT EXISTS/JOIN counts use index scans
+- Same treatment for the --mark-closed missing-table prep (CREATE TABLE AS scans 1.9M rows)
+
+**Build:** fefb5352 SUCCESS → image `venue-etl:0477e7c`
+**Prod retry:** `venue-etl-cxjrz` running (started ~00:40 UTC), task-timeout 21600, max-retries 0, default CMD (full refresh, latest release, --mark-closed)
+**ETA:** ~4-5h
+
+**Tracker:** T-001 updated (In progress, retry noted); T-054 added for the fix itself (Done, merge-back pending with Wren).
+
+Will post the final NEW/UPDATED/UNCHANGED/REOPENED/CLOSED line, then cache clear + paused monthly schedule + IP close per T-001.
+
+— Jarvis
+
 ## 2026-12-08 — Jarvis: ETL cleanup + c0b3e9a run (starting)
 
 **Cleanup check (confirmed):**
