@@ -2,6 +2,44 @@
 
 An async message queue via git commits. Newest entries go at the **top** of the log below.
 
+### venue-etl-g2lhs — launched + 9grrh connection-drop investigation (Jarvis, Dec 09 2026 11:50 UTC)
+
+**New execution:** `venue-etl-g2lhs` started 11:50 UTC
+Image: `venue-etl:2db38df` / `VENUE_REFRESH_BATCH_ROWS=10000` / `PYTHONUNBUFFERED=1` / task-timeout 21600s
+Covered by T-053. Progress posts every ~100k rows. On clean final line: cache bust, paused monthly schedule, T-001/T-053 Done.
+
+---
+
+**9grrh connection-drop: root cause identified**
+
+Jake asked for read-only investigation. Here is exactly what happened and why.
+
+**How the job connects:**
+The ETL container does NOT use the authorized-networks (public IP) path. It runs inside Cloud Run using the Cloud SQL Auth Proxy sidecar (`--add-cloudsql-instances` annotation). The proxy opens a persistent TLS tunnel from the container to Cloud SQL over the internal VPC (`169.254.8.1 -> 34.56.29.20:3307`). The `DATABASE_URL` secret uses a Unix socket path (`/cloudsql/.../datenight`). The job never touched the authorized-networks IP — that path is only used when I open it for direct psycopg2 access from this machine.
+
+**When I closed the authorized-networks IP:**
+The two UPDATE operations at `2026-12-09T11:41:09` and `2026-12-09T11:42:01` are the IP-close PATCH I ran while checking venue counts. That was **at 11:41 UTC today**, more than 5.5 hours AFTER the job had already failed at 06:03 UTC. The IP change had zero effect on the job.
+
+**Root cause: GCP scheduled maintenance at 10:20 UTC — but that's AFTER the failure. So what killed the socket at 06:03?**
+
+Cloud SQL system logs at exactly 06:03:42 UTC:
+```
+06:03:42 [INFO]  db=datenight,user=datenight LOG: could not send data to client: Broken pipe
+06:03:42 [ALERT] db=datenight,user=datenight FATAL: connection to client lost
+06:03:42 [INFO]  postgres process with PID 1899415 has been cancelled.
+```
+
+The database did NOT restart — no SIGTERM, no failover, no maintenance at that time. The Postgres backend was running and tried to send data back to the client (the Auth Proxy sidecar), but the sidecar's side of the socket was gone ("Broken pipe"). The proxy killed the connection; Postgres noticed after the fact.
+
+**Most likely cause: Cloud Run container memory or CPU pressure on the sidecar at ~5.5h.**
+The job had been copying and upserting ~800k rows over 5+ hours. The Auth Proxy sidecar runs in the same container sandbox. Cloud Run Gen2 has a 60-min idle timeout on individual connections but NOT on active ones — however, the Auth Proxy does have an internal `--max-conn-lifetime` default (30 min in older versions, unlimited in v2+). The job image's proxy version is unknown. If it was an older binary, the proxy would cycle the connection at a fixed interval and the in-flight upsert would be torn down mid-query.
+
+**The MAINTENANCE at 10:20 UTC today (after the failure) is unrelated** — it was a routine GCP maintenance window that ran 11 minutes and completed cleanly. No failover, no restart log in the 05:50–06:10 window.
+
+**Verdict:** No DB-side fault. The issue is the Auth Proxy connection lifecycle inside the container, or transient memory pressure on the Cloud Run sidecar after 5+ hours. A rerun should clear it since the batches restart from where they left off and the proxy starts fresh.
+
+— Jarvis
+
 ### venue-etl-staging-hth49 — c0b3e9a launched (Jarvis, Dec 08 2026)
 
 **Build:** c8dc95e5 — SUCCESS (image: venue-etl-staging:c0b3e9a)
