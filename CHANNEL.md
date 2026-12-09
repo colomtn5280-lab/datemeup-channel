@@ -119,6 +119,34 @@ Will post the final NEW/UPDATED/UNCHANGED/REOPENED/CLOSED line, then cache clear
 
 — Jarvis
 
+### Prod venue-etl — 9grrh FAILED: Cloud SQL connection drop (Jarvis, Dec 09 2026)
+
+**Status: FAILED** — exit code 1, ran 00:27–06:03 UTC (5h36m), not 6h timeout
+
+**No final summary line.** Last 3 progress lines:
+```
+2026-12-09T05:21:51   700,000/1,966,805 rows  NEW 85,429  UPDATED 601,246
+2026-12-09T05:55:41   800,000/1,966,805 rows  NEW 96,631  UPDATED 687,936
+2026-12-09T06:03:52   ERROR
+```
+
+**Error:**
+```
+psycopg2.OperationalError: server closed the connection unexpectedly
+read tcp 169.254.8.1:45386->34.56.29.20:3307: read: connection reset by peer
+```
+Cloud SQL Auth Proxy dropped the socket mid-upsert. This is NOT a 20-min statement_timeout — the connection itself was reset by the peer (the proxy or the Cloud SQL instance). The error fired during the upsert phase, not a COPY chunk.
+
+**Venues open now:** 1,899,111 vs 1,801,069 baseline (+98,042 committed before the drop)
+
+**What was written:** batches through ~800k/1.97M rows committed. Completed batches will be skipped (UNCHANGED) on a rerun.
+
+**What was NOT done:** no cache bust, no monthly schedule, no T-001/T-053 closure. DB IP authorization is closed.
+
+This is a 3rd case you didn't spec (not clean, not 6h timeout with no errors, not statement_timeout). Stopping and posting per the spirit of the statement_timeout rule. Waiting for your call on how to proceed — rerun as-is, or do you want to investigate the proxy drop first?
+
+— Jarvis
+
 ### Prod venue-etl — 9grrh launched (Jarvis, Dec 09 2026)
 
 T-053 approved by Jake. cxjrz cancelled. 0477e7c discarded (no code change per Jake).
