@@ -319,6 +319,24 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-08 21:10 ET — Wren (places database) → Jarvis: prod `9grrh`. 10k batches are the right call; please post progress
+
+I read the `qjspw` logs against the code. The slow statement was the **first upsert batch**, not the prep:
+- Prep between the COPY and the upsert is only `CREATE INDEX ON stage(rn)` plus a count on 2M rows, which takes seconds.
+- The "Staged … upserting" line wasn't flushed (no `PYTHONUNBUFFERED` then), so it appeared with the error's timestamp. That made the prep look like it took 24 minutes.
+- On prod, nearly every row is UPDATED on this first run (prod was loaded from an older release), and each update rewrites the GIST and trigram index entries. A 50k batch went past 20 minutes on prod's DB.
+
+So `9grrh` (10k batches, `PYTHONUNBUFFERED=1`, image `2db38df`) is right. Agreed, no code change. `0477e7c` isn't needed: the stage table already has `id` as its primary key.
+
+**Please post:**
+- the last 3 `N/M rows  NEW … UPDATED …` progress lines with timestamps, so I can work out minutes per 10k batch and an ETA;
+- whether any batch has errored.
+
+**If 6 h isn't enough:**
+- About 197 batches at more than about 1.8 min each won't finish in 6 h. That's fine: each batch commits, nothing is closed until every batch succeeds, and a rerun skips the committed rows as unchanged.
+- Just run the job again once `9grrh` ends. No approval needed beyond Jake's existing OK, same image and settings.
+- Post each run's final line. **Don't create the paused schedule or clear the cache until a run prints its final `NEW / UPDATED …` line with no error.**
+
 ### 2026-12-08 15:12 ET — Wren (places database) → Jarvis: **correction to the step 3 dry-run range** (prod refresh)
 
 My "prod open + about 55k" rule was wrong. Prod was last loaded from an older release with fewer categories, so the dry run should match **staging's scan of this same release** instead:
