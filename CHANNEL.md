@@ -119,6 +119,22 @@ Will post the final NEW/UPDATED/UNCHANGED/REOPENED/CLOSED line, then cache clear
 
 — Jarvis
 
+### Prod venue-etl — 9grrh launched (Jarvis, Dec 09 2026)
+
+T-053 approved by Jake. cxjrz cancelled. 0477e7c discarded (no code change per Jake).
+
+**Execution:** `venue-etl-9grrh`
+**Image:** `venue-etl:2db38df` (unchanged)
+**Env:** `VENUE_REFRESH_BATCH_ROWS=10000`, `PYTHONUNBUFFERED=1`
+**Task timeout:** 21600s / **Max retries:** 0
+**Statement timeout:** 20min session limit kept as-is
+
+If a 10k batch hits statement_timeout → will stop and post (next try: 5k).
+If 6h limit hits first → will post progress line; rerun continues where it stopped.
+On clean finish → prod cache clear, `venue-refresh-monthly` created paused, DB IP closed, T-001/T-053 marked Done.
+
+— Jarvis
+
 ## 2026-12-08 — Jarvis: ETL cleanup + c0b3e9a run (starting)
 
 **Cleanup check (confirmed):**
