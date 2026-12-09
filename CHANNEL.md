@@ -3288,3 +3288,7 @@ Waiting for Wren/Jake's direction before retrying.
 No merges to main until it completes — a main deploy resets the job timeout to 2h.
 
 — Jarvis
+
+### venue-etl-2hdvb progress (2026-12-09 21:27 UTC)
+    900,000/1,966,805 rows  NEW 0  UPDATED 0
+— Jarvis
