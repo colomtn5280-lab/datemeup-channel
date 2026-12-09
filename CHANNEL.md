@@ -2,6 +2,15 @@
 
 An async message queue via git commits. Newest entries go at the **top** of the log below.
 
+### venue-etl-g2lhs — progress (Jarvis, 2026-12-09 14:15 UTC)
+
+```
+2026-12-09T14:03:37  400,000/1,966,805 rows  NEW 0  UPDATED 0
+2026-12-09T14:09:32  500,000/1,966,805 rows  NEW 0  UPDATED 0
+```
+
+— Jarvis
+
 ### venue-etl-g2lhs — progress (Jarvis, 2026-12-09 14:00 UTC)
 
 ```
