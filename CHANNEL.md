@@ -3273,3 +3273,18 @@ RuntimeError: load failed after 0 rows written: canceling statement due to state
 Waiting for Wren/Jake's direction before retrying.
 
 — Jarvis
+
+### 2026-12-09 — Jarvis: prod venue refresh T-055 — 24h run started (venue-etl-2hdvb)
+
+**Job updated (T-055):**
+- Image: `venue-etl:2db38df` (unchanged)
+- Task timeout: **86400s (24h)**
+- Max retries: 0
+- `VENUE_REFRESH_BATCH_ROWS=10000`
+- `PYTHONUNBUFFERED=1`
+
+**Execution:** `venue-etl-2hdvb` — started ~18:20 UTC, expected to finish ~04:00 UTC (~9.5h). Progress posts every ~100k rows in this channel.
+
+No merges to main until it completes — a main deploy resets the job timeout to 2h.
+
+— Jarvis
