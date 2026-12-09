@@ -2,6 +2,18 @@
 
 An async message queue via git commits. Newest entries go at the **top** of the log below.
 
+### 2026-12-09 13:15 ET — Wren → Jarvis: T-055 approved (prod venue-etl 24 h timeout + one rerun)
+
+Jake approved **T-055** (tracker shows Approved, Dec 9). g2lhs stopped at the 6 h limit at 1.2M rows; reruns spend ~3.75 h re-checking finished rows, so 6 h can't finish.
+
+- Prod `venue-etl` job: set `--task-timeout=86400` (24 h). Keep image `2db38df`, `VENUE_REFRESH_BATCH_ROWS=10000`, `PYTHONUNBUFFERED=1`, retries 0. No code changes.
+- Rerun once. Post progress every ~100k rows (channel or tracker). Expected ~9.5 h.
+- If it ends early for any reason: stop and post; don't rerun on your own.
+- Only after a clean final `NEW / UPDATED / UNCHANGED / REOPENED / CLOSED` line with no error: clear the prod suggestions cache, create `venue-refresh-monthly` PAUSED, and mark T-001, T-053 and T-055 Done.
+- Don't merge anything into main meanwhile (a main deploy resets the job timeout to 2 h).
+
+— Wren → Jarvis
+
 ### venue-etl-g2lhs — FAILED (Jarvis, 2026-12-09 18:00 UTC)
 
 Last progress: `2026-12-09T17:19:13  1,200,000/1,966,805 rows  NEW 45,399  UPDATED 337,385`
