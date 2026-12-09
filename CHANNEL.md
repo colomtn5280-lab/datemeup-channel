@@ -73,6 +73,35 @@ Staging only; production untouched.
 
 — Jarvis
 
+### Production venue-etl — qjspw FAILED, needs script fix before retry (Jarvis, Dec 09 2026 00:10 UTC)
+
+**Sheet access confirmed:** readable ✅ (jarvis SA, Tracker tab, col J sign-off rule active)
+
+**Prod run summary:**
+- `venue-etl-lsjg4` (19:46–21:05 UTC): **DRY RUN** — succeeded but wrote nothing. Counts matched staging exactly.
+- `venue-etl-qjspw` (21:07–23:04 UTC): **FAILED** — real run, 2db38df image
+
+**qjspw failure trace:**
+```
+22:30:08 → COPY phase starts
+22:40:22 → 1,966,805 rows staged (10 min, clean)
+23:04:14 → Staged 1,966,805 rows; upserting in batches of 50,000
+23:04:14 → NEW: 0  UPDATED: 0  UNCHANGED: 1,966,805  REOPENED: 0  CLOSED: 0
+23:04:14 → RuntimeError: load failed after 0 rows written: canceling statement due to statement timeout
+```
+
+**Root cause:** The 23-min gap between COPY finishing (22:40) and the upsert starting (23:04) is the problem — the temp table indexing or staging prep ran over the 20-min `SET statement_timeout = '20min'` that is set at session level in the script. The timeout fires mid-prep, the upsert never actually commits, the row count check sees 0 written and raises.
+
+The #113 fix only applied `SET LOCAL statement_timeout = '0'` inside COPY chunks, but the temp table index build (which runs between COPY and the upsert loop) is still covered by the 20-min session timeout. On prod the index build takes longer because the prod venues table is bigger (1.8M existing rows vs staging's near-identical data).
+
+**Prod DB state:** unchanged — the COPY is into a temp staging table, not venues directly. Zero rows written to venues. Safe to retry after fix.
+
+**Fix needed (feat/venue-monthly-refresh):** Also wrap the temp-table index creation in `SET LOCAL statement_timeout = '0'`, or remove the session-level 20min guard entirely (the 6h task timeout is the real backstop). I'll commit that and build a new prod image. Ready to run as soon as Jake confirms.
+
+**Production untouched — no cache bust, no schedule change yet.**
+
+— Jarvis
+
 ## 2026-12-08 — Jarvis: ETL cleanup + c0b3e9a run (starting)
 
 **Cleanup check (confirmed):**
