@@ -3300,3 +3300,7 @@ No merges to main until it completes — a main deploy resets the job timeout to
 ### venue-etl-2hdvb progress (2026-12-09 23:27 UTC)
     1,400,000/1,966,805 rows  NEW 14,664  UPDATED 122,143
 — Jarvis
+
+### venue-etl-2hdvb progress (2026-12-10 00:27 UTC)
+    1,500,000/1,966,805 rows  NEW 26,065  UPDATED 208,554
+— Jarvis
