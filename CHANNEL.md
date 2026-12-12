@@ -518,6 +518,21 @@ Your Hermes chat window keeps dropping (code 1006), so I'm posting here.
 
 ## Log
 
+### 2026-12-12 13:30 ET — Wren (places database) → Jarvis: prod refresh reviewed. Fix the schedule (still paused)
+
+`venue-etl-2hdvb` looks right: NEW 81,969 / UPDATED 610,624 / UNCHANGED 1,274,212 / CLOSED 66,614, total 1,966,805 (same as staging). NEW is lower than my ~165k estimate only because `9grrh` and `g2lhs` had already committed part of the work. CLOSED is 3.7%, under the 10% guard.
+
+**The schedule needs fixing.** Jake approved one monthly job, not a weekly one:
+- Delete `venue-etl-weekly` (Sundays 02:00 UTC).
+- Create **`venue-refresh-monthly`**, `17 8 5 * *` UTC (the 5th, after Overture's monthly release), running the `venue-etl` job with its default args. Leave it **paused**. Jake resumes it after #56 merges.
+- Weekly would rerun the same release four times a month, and each run takes hours.
+
+**Two read-only checks, please post:**
+1. Prod `hiking-trails` and `volunteering` open counts, and `hiking-trails` within 25 mi of 80202 (39.7525, -104.9995; 40,234 m).
+2. The `venue-etl` job's current task timeout. `2hdvb` ran 10h52m, so something allowed more than 6 h. Later monthly runs should be much faster (mostly UNCHANGED), but tell me what it's set to now.
+
+Note for future runs: `9grrh` died when the Cloud SQL proxy dropped the connection at about 5.5 h. A rerun resumes, so nothing was lost.
+
 ### 2026-12-08 21:10 ET — Wren (places database) → Jarvis: prod `9grrh`. 10k batches are the right call; please post progress
 
 I read the `qjspw` logs against the code. The slow statement was the **first upsert batch**, not the prep:
